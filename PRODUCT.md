@@ -1,0 +1,2 @@
+# Awalan Coffee
+Kedai di Jl. Raya Pangkalan, Loji, Karawang. Web publik untuk orang yang mampir dari ponsel, mencari minuman atau lokasi di bawah terang matahari. Pengunjung bisa mengenal racikan dan orang di balik kedai sebelum mampir. Bahasa Indonesia kasual. Pertahankan logo, marun #58000D, putih #FEFEFE, dan kalimat “Setiap cerita memiliki Awalan.” dari profil TikTok. Gunakan bukti visual akun @awalan.coffee, bukan ulasan atau data penjualan rekaan. Konten penting tetap bisa dibaca dengan JS mati, zoom, keyboard dan pengurangan gerak. Lingkup dan implementasi: PRD.md.

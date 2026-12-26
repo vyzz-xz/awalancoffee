@@ -1,0 +1,2 @@
+# Rencana
+Satu alur dari bio ke kedai. Siapkan aset dan bukti sumber, tes alur, bangun HTML statis dahulu, lalu tambahkan interaksi, animasi dan metadata. Validasi di server produksi lokal. Risiko: tautan CDN kedaluwarsa (pakai salinan WebP), resolusi produk (mask manual dan cek visual), DM perlu login (sediakan profil), animasi berat (transform saja dan reduced motion).

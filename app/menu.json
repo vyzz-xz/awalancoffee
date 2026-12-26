@@ -1,0 +1,235 @@
+[
+  {
+    "label": "Signature",
+    "items": [
+      {
+        "name": "Creamy Aren",
+        "price": 18000
+      },
+      {
+        "name": "Bericano",
+        "price": 25000
+      },
+      {
+        "name": "Matcha Berry",
+        "price": 25000
+      }
+    ]
+  },
+  {
+    "label": "Coffee",
+    "items": [
+      {
+        "name": "Cafe Latte",
+        "price": 20000
+      },
+      {
+        "name": "Butterscotch",
+        "price": 23000
+      },
+      {
+        "name": "Caramel Latte",
+        "price": 23000
+      },
+      {
+        "name": "Hazelnut Latte",
+        "price": 23000
+      },
+      {
+        "name": "Vanilla Latte",
+        "price": 23000
+      },
+      {
+        "name": "Cappuccino",
+        "price": 20000
+      },
+      {
+        "name": "Creamy Butter",
+        "price": 25000
+      },
+      {
+        "name": "Salted Caramel",
+        "price": 25000
+      }
+    ]
+  },
+  {
+    "label": "Black Coffee",
+    "items": [
+      {
+        "name": "Americano",
+        "price": 18000
+      },
+      {
+        "name": "MPB",
+        "price": 20000,
+        "note": "Manggo Peach Black"
+      }
+    ]
+  },
+  {
+    "label": "Manual Brew",
+    "items": [
+      {
+        "name": "Filter",
+        "price": 20000,
+        "note": "Ice / Hot"
+      },
+      {
+        "name": "Tubruk",
+        "price": 12000
+      }
+    ]
+  },
+  {
+    "label": "Matcha Series",
+    "items": [
+      {
+        "name": "Matcha Latte",
+        "price": 20000
+      },
+      {
+        "name": "Spanish",
+        "price": 20000
+      },
+      {
+        "name": "Usucha",
+        "price": 15000
+      }
+    ]
+  },
+  {
+    "label": "Tea & Non Coffee",
+    "items": [
+      {
+        "name": "Coklat",
+        "price": 18000
+      },
+      {
+        "name": "Red Velvet",
+        "price": 18000
+      },
+      {
+        "name": "Taro",
+        "price": 18000
+      },
+      {
+        "name": "Lemon Tea",
+        "price": 15000
+      },
+      {
+        "name": "Strawberry Milk",
+        "price": 15000
+      },
+      {
+        "name": "Lychee Iced",
+        "price": 15000
+      },
+      {
+        "name": "Mango Peach Tea",
+        "price": 18000
+      },
+      {
+        "name": "Creamy Berry",
+        "price": 18000
+      },
+      {
+        "name": "Creamy Fruty",
+        "price": 20000
+      },
+      {
+        "name": "Honey Pineapple Tea",
+        "price": 18000
+      }
+    ]
+  },
+  {
+    "label": "Snack",
+    "items": [
+      {
+        "name": "Dimsum",
+        "price": 15000,
+        "note": "Goreng / Kukus"
+      },
+      {
+        "name": "Kentang",
+        "price": 15000
+      },
+      {
+        "name": "Cireng Ayam Suir",
+        "price": 15000
+      },
+      {
+        "name": "Sosis Bakar",
+        "price": 12000
+      },
+      {
+        "name": "Mix Platter",
+        "price": 45000
+      }
+    ]
+  },
+  {
+    "label": "Dessert",
+    "items": [
+      {
+        "name": "Churros",
+        "price": 15000
+      },
+      {
+        "name": "Roti Bakar",
+        "price": 15000
+      },
+      {
+        "name": "Cheescuit",
+        "price": 25000
+      },
+      {
+        "name": "Pisang Aren",
+        "price": 15000
+      },
+      {
+        "name": "Banana Cake",
+        "price": 15000
+      }
+    ]
+  },
+  {
+    "label": "Toast Series",
+    "items": [
+      {
+        "name": "Cheese Egg",
+        "price": 18000
+      },
+      {
+        "name": "Beef Slice",
+        "price": 20000
+      },
+      {
+        "name": "Wanpaku",
+        "price": 25000
+      }
+    ]
+  },
+  {
+    "label": "Food",
+    "items": [
+      {
+        "name": "Mie Goreng",
+        "price": 15000
+      },
+      {
+        "name": "Tamago Ramen",
+        "price": 18000
+      },
+      {
+        "name": "Katsu Matah",
+        "price": 25000
+      },
+      {
+        "name": "Nuget Geprek",
+        "price": 25000
+      }
+    ]
+  }
+]
