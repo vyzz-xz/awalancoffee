@@ -1,2 +1,5 @@
 # Rencana
 Satu alur dari bio ke kedai. Siapkan aset dan bukti sumber, tes alur, bangun HTML statis dahulu, lalu tambahkan interaksi, animasi dan metadata. Validasi di server produksi lokal. Risiko: tautan CDN kedaluwarsa (pakai salinan WebP), resolusi produk (mask manual dan cek visual), DM perlu login (sediakan profil), animasi berat (transform saja dan reduced motion).
+
+## V4: Dari gelas ke kedai (Persuade)
+Logo tunggal dan kontak Instagram. Hero simetris dengan tiga gelas bergantian dari lima foto, tanpa nama atau harga. Lihat Menu dan Intip Kedai melewati panggung. Dua adegan sticky berjarak terbatas: rotasi gelas dan perjalanan album. Hindari intersepsi wheel. Fallback ke poster dan album manual bila layar pendek atau reduced motion. Pertahankan informasi harga dan pemesanan dalam dialog agar halaman utama singkat. Gabungkan roastery dan acara. Penutup seperti kartu pos Loji dengan navigasi rapat. Uji anchor, posisi gerak, zoom, navigasi keyboard, foto asli, dan overflow di build produksi.

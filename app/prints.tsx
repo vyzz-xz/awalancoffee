@@ -1,12 +1,9 @@
 import Image from "next/image";
-export function Seal() {
+export function Seal({ id = "hero-seal" }: { id?: string }) {
   return (
     <svg className="seal" aria-hidden="true" viewBox="0 0 140 140">
       <defs>
-        <path
-          id="seal-path"
-          d="M70 70m-50 0a50 50 0 1 1 100 0a50 50 0 1 1-100 0"
-        />
+        <path id={id} d="M70 70m-50 0a50 50 0 1 1 100 0a50 50 0 1 1-100 0" />
       </defs>
       <circle
         cx="70"
@@ -30,7 +27,7 @@ export function Seal() {
         fontWeight="800"
         fill="currentColor"
       >
-        <textPath href="#seal-path" textLength="312">
+        <textPath href={`#${id}`} textLength="312">
           AWALAN COFFEE • PANGKALAN LOJI • KARAWANG •{" "}
         </textPath>
       </text>
@@ -63,24 +60,6 @@ export function Wave() {
     </div>
   );
 }
-export function Ribbon() {
-  return (
-    <div className="ribbon" aria-hidden="true">
-      <div className="ribbon-scroll">
-        <div className="tape loop">
-          {[0, 1, 2, 3].map((i) => (
-            <div key={i}>
-              <Sketch />
-              Kopi<em>Matcha</em>
-              <Sketch food />
-              Teman ngemil<em>Loji, Karawang</em>
-            </div>
-          ))}
-        </div>
-      </div>
-    </div>
-  );
-}
 export function Orbit() {
   return (
     <svg
@@ -106,32 +85,6 @@ export function Orbit() {
         pathLength="1"
         d="M44 82 14 58m42 10L42 31m28 33 8-42M462 365l-6 35m20-43 18 32m-6-49 33 16"
       />
-    </svg>
-  );
-}
-export function Sketch({ food = false }: { food?: boolean }) {
-  return (
-    <svg
-      className="sketch"
-      viewBox="0 0 140 124"
-      fill="none"
-      aria-hidden="true"
-      stroke="currentColor"
-      strokeWidth="3.4"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-    >
-      {food ? (
-        <>
-          <path d="M21 72C18 51 51 25 80 33c24 6 35 21 36 44L65 95 21 72ZM21 72q-6 3-3 11l48 22 52-20q3-5-2-8M65 95l1 10M38 79Q30 58 66 34M46 65q29-22 50-18M60 79q26-21 47-18" />
-          <path d="m84 26 6-14m3 18 14-10m-5 18 15-2" />
-        </>
-      ) : (
-        <>
-          <path d="M26 50q40 12 77 0l-9 55q-29 11-58 0L26 50Zm1 0q-1-9 36-9t40 9M41 62q22 5 46 0M52 46l5-32 23-6m-19 38 6-24 16-6-3-8M38 85q25 10 60-3M15 112q50 11 105-2" />
-          <path d="M53 74v3m23-3v3m-18 1q6 8 12 0m28-45 10-15m-1 22 16-9m-8 17 16 1" />
-        </>
-      )}
     </svg>
   );
 }

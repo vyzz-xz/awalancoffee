@@ -1,21 +1,22 @@
-# Awalan Coffee | Product requirements v2
+# Awalan Coffee | Product requirements v4
 
 ## Masalah dan tujuan
 Orang yang lihat Awalan di TikTok atau Instagram perlu menggulir banyak unggahan sebelum tahu mau pesan apa dan harus ke mana. Satu halaman berbahasa Indonesia di bio memberi mereka pilihan rasa, suasana kedai, jalur untuk tanya pesanan, dan rute ke Jl. Raya Pangkalan, Loji, Karawang.
 
-Keberhasilan bisnis setelah rilis: bandingkan jumlah DM yang menyebut menu web, permintaan booth dan transaksi yang menyebut website setiap minggu terhadap catatan sebelum rilis. Gunakan hitungan agregat oleh staf. Jika kelak disetujui, ukur rasio klik Maps dan DM per kunjungan dengan analitik tanpa identitas. Klik bukan bukti penjualan. V2 tidak memasang pelacak.
+Keberhasilan bisnis setelah rilis: bandingkan jumlah DM yang menyebut menu web, permintaan booth dan transaksi yang menyebut website setiap minggu terhadap catatan sebelum rilis. Gunakan hitungan agregat oleh staf. Jika kelak disetujui, ukur rasio klik Maps dan DM per kunjungan dengan analitik tanpa identitas. Klik bukan bukti penjualan. V4 tidak memasang pelacak.
 
 ## Alur dan prioritas
-1. P0. Pengunjung dari bio langsung melihat logo, tagline asli, lokasi dan minuman asli. Ganti produk lewat geser atau tombol tanpa pindah halaman. Tidak ada intro penghalang.
+1. P0. Pengunjung dari bio langsung melihat logo, tagline asli, lokasi dan minuman asli. Gulir untuk mengganti gelas pada poster. Tombol Lihat Menu dan Intip Kedai melewati urutan tersebut. Navbar menggunakan logo tunggal dan Kontak ke Instagram. Tidak ada intro penghalang.
 2. P0. Lihat menu lengkap beserta harga, baca profil rasa dan salin teks pertanyaan untuk produk yang dipilih. Pengunjung sendiri membuka DM dan mengirim pesan. Tidak ada transaksi otomatis. Jika clipboard ditolak, teks tetap bisa disalin manual.
-3. P0. Buka tautan Maps resmi dari bagian atas dan alamat kedai tanpa izin lokasi. Tautan alternatif ke profil Instagram jika DM minta login.
+3. P0. Buka tautan Maps resmi dari bagian Lokasi di dekat alamat kedai tanpa izin lokasi. Tautan alternatif ke profil Instagram jika DM minta login.
 4. P1. Cerita pertemuan di Loji, coffee booth untuk acara, dan katalog biji Awalan Roastery dengan tautan masing-masing. Foto harus dari kanal yang disediakan, bukan stok kedai lain.
 
-## V2: dari poster ke meja
-- Menu: 45 produk dalam 10 kategori dari dua gambar menu. Cari nama/varian, pilih kategori, pulihkan pencarian kosong, buka detail dan salin pertanyaan. Harga di `app/menu.json` dalam rupiah.
-- Racik berdua: pilih batas Rp30.000, Rp40.000 atau Rp50.000. Tampilkan satu minuman dan satu makanan, total tidak melebihi batas. Ganti kombinasi, lalu tanya kedua produk melalui Instagram. Tidak ada harga paket atau diskon.
+## V4: dari poster ke meja
+- Menu: lima foto minuman di halaman utama. Buka Menu lengkap untuk memperbesar dua papan harga asli atau mencari di daftar teks: 45 produk dalam 10 kategori dari dua gambar menu. Cari nama/varian, pilih kategori, pulihkan pencarian kosong, buka detail dan salin pertanyaan. Harga di `app/menu.json` dalam rupiah.
+- Filter kategori: panel dua kolom dengan jumlah produk, centang kategori aktif dan panah berputar. Bisa digunakan lewat sentuhan, mouse, tombol panah, Home/End, Enter dan Escape. Pesan ditujukan untuk satu produk. Bagian Racik dan tautan navigasinya dihapus.
+- Gerak mengikuti scroll dua arah dari hero, menu, galeri hingga roastery dan footer. Ikuti preferensi reduced motion perangkat tanpa tombol tambahan. Untuk layar pendek gunakan alur biasa.
 - Navigasi tetap terlihat, merapat setelah scroll dan menandai bagian aktif. Status dihitung menurut jadwal reguler WIB dari screenshot: Senin sampai Jumat 06.30–23.00, Sabtu 06.30–00.00, Minggu 10.00–00.00. Bukan data langsung dari kasir. Hari libur bisa berbeda.
-- Cerita Kami: enam foto kedai dan acara, geser atau gunakan tombol, buka resolusi besar sesuai permintaan. Footer menampilkan nota jam buka, Maps, Instagram dan TikTok @awalan.coffee. Scrollbar disembunyikan, gulir tetap native.
+- Cerita Kami: enam foto kedai dan acara, bergerak ke kiri saat gulir turun, tanpa tombol panah atau tautan sosial. Foto dapat diperbesar. Roastery dan booth memakai latar krem yang sama hingga pembatas petak. Lokasi menampilkan foto teras, jam buka dan Maps. Footer menampilkan navigasi bagian, Instagram dan TikTok @awalan.coffee. Scrollbar disembunyikan, gulir tetap native.
 
 ## Acceptance dan pengujian
 - Satu h1. Isi utama, menu dan tautan keluar tersedia di HTML awal. Halaman tetap bisa dibaca tanpa animasi. Uji klik, swipe, keyboard, Escape, kembali fokus dan reduced motion di Chromium lokal. Cek 320, 375, 390, tablet, laptop pendek dan desktop: tidak ada overflow horizontal, target sentuh minimal 44px, kontras teks normal minimal 4.5:1.
@@ -26,4 +27,4 @@ Keberhasilan bisnis setelah rilis: bandingkan jumlah DM yang menyebut menu web, 
 Next.js 16 App Router, React 19, Tailwind 4, Google Fonts lokal, Motion untuk interaksi, GSAP ScrollTrigger untuk kedalaman saat menggulir. Di `app/` simpan halaman, metadata, data kurasi dan komponen. Simpan aset turunan di `public/`, tes di `tests/`. Gunakan komponen PascalCase, data statis readonly dan nama aksi eksplisit, misalnya `const maps = "https://maps.app.goo.gl/SZQGbaHgNe3AUsZq5" as const;`. Lockfile pnpm. Jalankan `pnpm install --frozen-lockfile`, `pnpm dev`, `pnpm lint`, `pnpm typecheck`, `pnpm build`, `pnpm start`, lalu `pnpm test` di terminal kedua.
 
 ## Batas rilis
-Selalu pertahankan logo sumber. Verifikasi izin foto termasuk orang di dalamnya, ketersediaan produk, ejaan, layanan booth, tautan DM dan domain HTTPS bersama pemilik sebelum publikasi. Harga, jam buka dan TikTok sesuai materi dari pengguna. WhatsApp belum tersedia. Jangan mengarang review, promo, nomor atau klaim penjualan. Di luar v2: checkout, CMS, akun, pengiriman, pembayaran, deploy dan integrasi analitik. Minta persetujuan sebelum menambah layanan atau mengumpulkan data.
+Selalu pertahankan logo sumber. Verifikasi izin foto termasuk orang di dalamnya, ketersediaan produk, ejaan, layanan booth, tautan DM dan domain HTTPS bersama pemilik sebelum publikasi. Harga, jam buka dan TikTok sesuai materi dari pengguna. WhatsApp belum tersedia. Jangan mengarang review, promo, nomor atau klaim penjualan. Di luar v4: checkout, CMS, akun, pengiriman, pembayaran, deploy dan integrasi analitik. Minta persetujuan sebelum menambah layanan atau mengumpulkan data.

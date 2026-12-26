@@ -8,9 +8,6 @@ export function Wordmark() {
       className="wordmark inline-flex items-center gap-3"
     >
       <Image src="/mark.webp" alt="" width={193} height={171} loading="eager" />
-      <span>
-        AWALAN <small>COFFEE</small>
-      </span>
     </a>
   );
 }

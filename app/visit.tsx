@@ -1,7 +1,7 @@
 "use client";
 import { useSyncExternalStore } from "react";
 import { clock, getHours, schedule } from "./hours";
-import { Icon } from "./art";
+
 import { links } from "./data";
 
 function subscribe(notify: () => void) {
@@ -17,18 +17,6 @@ function useToday() {
   const tick = useSyncExternalStore(subscribe, minute, () => null);
   return tick === null ? null : getHours(new Date(tick * 60000));
 }
-export function Today() {
-  const state = useToday();
-  return (
-    <a href="#lokasi" className="today">
-      <span aria-hidden="true" data-open={state?.open} />
-      {state
-        ? `${state.open ? "Buka" : "Tutup"} · ${clock(state.minutes)} WIB`
-        : "Jam buka"}
-      <Icon className="rotate-90" />
-    </a>
-  );
-}
 export function Hours() {
   const state = useToday();
   return (
@@ -36,6 +24,11 @@ export function Hours() {
       <h3>
         Jam buka <span>WIB</span>
       </h3>
+      <div className="now" data-open={state?.open}>
+        {state
+          ? `${state.open ? "Sedang buka" : "Sedang tutup"} · ${clock(state.minutes)} WIB`
+          : "Waktu Indonesia Barat"}
+      </div>
       <dl>
         {schedule.map((s) => (
           <div key={s.days} data-current={s === state?.today}>
@@ -47,7 +40,7 @@ export function Hours() {
         ))}
       </dl>
       <p>
-        Jam buka bisa berbeda saat hari libur.{" "}
+        Hari libur?{" "}
         <a href={links.instagram} target="_blank" rel="noopener noreferrer">
           Cek Instagram
         </a>

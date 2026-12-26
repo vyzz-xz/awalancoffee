@@ -35,11 +35,8 @@ export default function Category({
     document.addEventListener("pointerdown", outside);
     document.addEventListener("focusin", outside);
     const trigger = button.current!;
-    const panel = popup.current!;
-    const bottom =
-      trigger.getBoundingClientRect().bottom + panel.offsetHeight + 18;
-    if (bottom > innerHeight)
-      trigger.scrollIntoView({ block: "start", behavior: "instant" });
+    const area = trigger.closest(".list-panel");
+    if (area) area.scrollTop = 0;
     return () => {
       document.removeEventListener("pointerdown", outside);
       document.removeEventListener("focusin", outside);
@@ -79,6 +76,7 @@ export default function Category({
         else show(selected);
         break;
       case "Escape":
+        if (!open) return;
         setOpen(false);
         break;
       case "Tab":

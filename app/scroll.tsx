@@ -18,7 +18,7 @@ export default function ScrollEffects() {
       const ctx = gsap.context(() => {
         const scene = (
           trigger: string | Element,
-          start = "top bottom",
+          start: string | (() => string) = "top bottom",
           end: string | (() => string) = "bottom top",
           scrub = 0.38,
         ) =>
@@ -32,24 +32,68 @@ export default function ScrollEffects() {
               invalidateOnRefresh: true,
             },
           });
-        scene(".hero", "top top", "bottom top")
-          .to(
-            ".intro h1",
-            {
-              yPercent: -42,
-              rotation: -7,
-              scale: 0.86,
-              transformOrigin: "left center",
-            },
-            0,
-          )
-          .to(".center", { yPercent: -45, rotation: 22, scale: 0.82 }, 0)
-          .to(".left", { xPercent: -48, yPercent: 20, rotation: -50 }, 0)
-          .to(".right", { xPercent: 56, yPercent: -25, rotation: 58 }, 0)
-          .to(".bean-a", { rotation: 230, yPercent: 380 }, 0)
-          .to(".bean-b", { rotation: -190, yPercent: -400 }, 0)
-          .to(".sticker", { yPercent: 150, rotation: 106 }, 0)
-          .to(".wave", { scaleY: 2.1, transformOrigin: "bottom" }, 0);
+        const hero = document.querySelector<HTMLElement>(".hero")!;
+        const poster = document.querySelector<HTMLElement>(".poster")!;
+        const cups = Array.from(
+          document.querySelectorAll<HTMLElement>(".cup-slot"),
+        );
+        const travel = (section: HTMLElement, stage: HTMLElement) =>
+          Math.max(1, section.offsetHeight - stage.offsetHeight);
+        const media = gsap.matchMedia();
+        media.add("(min-height:540px)", () => {
+          const reel = scene(
+            hero,
+            "top top",
+            () => `+=${travel(hero, poster)}`,
+            0.22,
+          );
+          const pose = (n: number) => ({
+            x: 0,
+            y: 0,
+            xPercent: () => n * (innerWidth <= 760 ? 86 : 112),
+            yPercent: Math.abs(n) * 16,
+            rotation: n * 13,
+            scale: 1 - Math.abs(n) * 0.17,
+            opacity: Math.abs(n) > 1 ? 0 : 1,
+            zIndex: 5 - Math.abs(n) * 2,
+          });
+          cups.forEach((el, i) => {
+            // Wrap only offstage; the five slots are centered on the second drink.
+            gsap.set(el, pose(((i + 6) % 5) - 2));
+            for (let step = 0; step < 4; step++) {
+              const start = ((i - step + 6) % 5) - 2;
+              const end = start === -2 ? 2 : start - 1;
+              const at = step + 0.035;
+              if (start === -2) {
+                reel.set(el, pose(end), at);
+                continue;
+              }
+              reel.fromTo(
+                el,
+                pose(start),
+                {
+                  ...pose(end),
+                  duration: 0.83,
+                  ease: "power2.inOut",
+                  immediateRender: false,
+                },
+                at,
+              );
+            }
+          });
+          reel
+            .to(".bean-a", { yPercent: 290, rotation: 200, duration: 4 }, 0)
+            .to(".bean-b", { yPercent: -200, rotation: -220, duration: 4 }, 0)
+            .to(".sticker", { rotation: 85, yPercent: -32, duration: 4 }, 0)
+            .to(
+              ".wave",
+              { scaleY: 1.55, transformOrigin: "bottom", duration: 4 },
+              0,
+            );
+          scene(hero, () => `top+=${travel(hero, poster)} top`, "bottom top")
+            .to(".intro", { yPercent: -24, scale: 0.94 }, 0)
+            .to(".stage", { yPercent: -50 }, 0);
+        });
         // Keep the trigger in document flow. Animate only its children, in both directions.
         document.querySelectorAll("h2").forEach((heading, i) => {
           const words = heading.querySelectorAll(
@@ -59,7 +103,6 @@ export default function ScrollEffects() {
             words,
             {
               yPercent: 85,
-              opacity: 0.08,
               rotation: i % 2 ? 7 : -7,
               rotationX: -60,
               transformPerspective: 620,
@@ -67,58 +110,90 @@ export default function ScrollEffects() {
             },
             {
               yPercent: 0,
-              opacity: 1,
               rotation: 0,
               rotationX: 0,
               stagger: 0.24,
               ease: "power2.out",
             },
           );
-          if (!heading.closest("footer"))
+          if (!heading.closest("footer, .story"))
             scene(
               heading.parentElement!,
               "top 21%",
               () => `+=${heading.offsetHeight + innerHeight * 0.18}`,
               0.2,
-            ).to(heading, { yPercent: -37, opacity: 0.22 });
+            ).to(heading, { yPercent: -37 });
         });
         for (const selector of [
           ".story-head p",
-          ".prose p",
+          ".roast .prose p",
+          ".booth .prose p",
           ".visit address",
         ]) {
           const el = document.querySelector(selector)!;
           scene(el.parentElement!, "clamp(top 91%)", "clamp(center 53%)").from(
             el,
-            { y: 54, opacity: 0.12, ease: "power2.out" },
+            { y: 36, ease: "power2.out" },
           );
         }
-        scene(".ribbon").fromTo(
-          ".ribbon-scroll",
-          { xPercent: -3 },
-          { xPercent: -27 },
-        );
-        scene(".album", "top 99%", "center 51%")
-          .from(
-            ".print:first-child",
-            { xPercent: 95, rotation: 21, yPercent: 30, ease: "power1.out" },
-            0,
-          )
-          .from(
-            ".print:last-child",
-            { xPercent: -95, rotation: -21, yPercent: 29, ease: "power1.out" },
-            0,
-          )
-          .from(
-            ".print:nth-child(2)",
-            { rotation: -12, scale: 0.72, yPercent: 18 },
-            0,
+        gsap.utils.toArray<HTMLElement>(".pick-frame").forEach((el, i) => {
+          scene(el, "top 99%", "center 77%").from(el.querySelector(".swatch"), {
+            yPercent: 42,
+            rotation: i % 2 ? -20 : 20,
+            scale: 0.6,
+            ease: "power2.out",
+          });
+        });
+        const story = document.querySelector<HTMLElement>(".story")!;
+        const stage = document.querySelector<HTMLElement>(".story-stage")!;
+        const album = document.querySelector<HTMLElement>(".album")!;
+        scene(story, "top bottom", "top 25%").from(".shutters i", {
+          scaleY: 0,
+          stagger: { each: 0.09, from: "center" },
+          ease: "power2.out",
+        });
+        media.add("(min-height:655px)", () => {
+          const distance = () => album.scrollWidth - album.clientWidth;
+          const track = scene(
+            story,
+            "top top",
+            () => `+=${travel(story, stage)}`,
+            0.18,
           );
-        scene(".album", "center 35%", "bottom top").to(".rail", {
-          yPercent: -17,
-          rotation: -4,
-          scale: 0.83,
-          opacity: 0.26,
+          track
+            .fromTo(album, { scrollLeft: 0 }, { scrollLeft: distance }, 0)
+            .fromTo(".film-line i", { scaleX: 0.1 }, { scaleX: 1 }, 0)
+            .fromTo(
+              ".print:nth-child(odd) img",
+              { xPercent: 3 },
+              { xPercent: -3 },
+              0,
+            )
+            .fromTo(
+              ".print:nth-child(even) img",
+              { xPercent: -3 },
+              { xPercent: 3 },
+              0,
+            );
+          function focus(e: FocusEvent) {
+            const target = e.target as HTMLElement;
+            if (!target.matches(".print:focus-visible") || !distance()) return;
+            const delta =
+              target.getBoundingClientRect().left +
+              target.offsetWidth / 2 -
+              innerWidth / 2;
+            const p = gsap.utils.clamp(
+              0,
+              1,
+              (album.scrollLeft + delta) / distance(),
+            );
+            window.scrollBy({
+              top: story.getBoundingClientRect().top + p * travel(story, stage),
+              behavior: "instant",
+            });
+          }
+          album.addEventListener("focusin", focus);
+          return () => album.removeEventListener("focusin", focus);
         });
         scene(".brew", "top 98%", "bottom top")
           .fromTo(".photo img", { yPercent: -9 }, { yPercent: 9 }, 0)
@@ -174,10 +249,20 @@ export default function ScrollEffects() {
             { strokeDashoffset: 0, duration: 0.22 },
             0.25,
           );
-        scene(".booth", "top bottom", "top 54%").from(".booth .wrap", {
-          xPercent: -6,
+        scene(".booth", "top 99%", "center 57%").from(".event-photo", {
+          rotation: -16,
+          scale: 0.74,
+          yPercent: 24,
           ease: "power2.out",
         });
+        scene(".postcard", "clamp(top bottom)", "clamp(bottom top)")
+          .fromTo(".window img", { yPercent: -6 }, { yPercent: 6 }, 0)
+          .fromTo(".postmark", { rotation: -60 }, { rotation: 48 }, 0);
+        scene(".trail", "clamp(top 99%)", "clamp(top 62%)").fromTo(
+          ".trail path",
+          { strokeDashoffset: 1 },
+          { strokeDashoffset: 0 },
+        );
         scene(".checker").fromTo(".checker > div", { x: -32 }, { x: -224 });
         scene(".visit", "clamp(top bottom)", "clamp(center 58%)").from(
           ".receipt",
@@ -195,31 +280,16 @@ export default function ScrollEffects() {
             toggleActions: "play none none reverse",
           },
         });
+        return () => media.revert();
       });
       const inView = new IntersectionObserver((entries) => {
         for (const entry of entries)
           entry.target.classList.toggle("running", entry.isIntersecting);
       });
       const loops = document.querySelectorAll(
-        ".fan,.wave,.ribbon,.brew,.checker",
+        ".fan,.wave,.brew,.checker,.postcard",
       );
       loops.forEach((el) => inView.observe(el));
-      const menu = document.querySelector(".groups")!;
-      const lists = new IntersectionObserver(
-        (entries) => {
-          for (const entry of entries) {
-            entry.target.classList.toggle("unfold", entry.isIntersecting);
-          }
-        },
-        { threshold: 0 },
-      );
-      const observeMenu = () => {
-        lists.disconnect();
-        Array.from(menu.children).forEach((el) => lists.observe(el));
-      };
-      observeMenu();
-      const mutations = new MutationObserver(observeMenu);
-      mutations.observe(menu, { childList: true });
       const x = gsap.quickTo(".fan-depth", "x", {
           duration: 0.65,
           ease: "power2.out",
@@ -242,16 +312,11 @@ export default function ScrollEffects() {
       poster.addEventListener("pointermove", follow);
       poster.addEventListener("pointerleave", leave);
       const resize = new ResizeObserver(() => ScrollTrigger.refresh());
-      resize.observe(document.querySelector("#menu")!);
+      resize.observe(document.body);
       cleanup = () => {
         resize.disconnect();
         inView.disconnect();
-        lists.disconnect();
-        mutations.disconnect();
         loops.forEach((el) => el.classList.remove("running"));
-        Array.from(menu.children).forEach((el) =>
-          el.classList.remove("unfold"),
-        );
         poster.removeEventListener("pointermove", follow);
         poster.removeEventListener("pointerleave", leave);
         x.tween.kill();

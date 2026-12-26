@@ -1,8 +1,6 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
 import { Icon, Wordmark } from "./art";
-import { MotionToggle } from "./preference";
-import { Today } from "./visit";
 import { links, external } from "./data";
 const anchors = {
   beranda: "Beranda",
@@ -107,18 +105,9 @@ export default function Navigation() {
           </a>
         ))}
       </nav>
-      <div className="nav-right">
-        <Today />
-        <MotionToggle />
-        <a
-          className="go round"
-          aria-label="Rute ke kedai di Google Maps"
-          {...external}
-          href={links.maps}
-        >
-          <Icon name="pin" />
-        </a>
-      </div>
+      <a className="contact btn" href={links.instagram} {...external}>
+        Kontak <Icon name="out" />
+      </a>
     </header>
   );
 }
