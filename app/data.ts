@@ -40,6 +40,9 @@ export const drinks = [
     text: "Warna kopinya pekat, dengan lapisan buih keemasan. Coba kalau kamu ingin rasa kopi yang lebih menonjol.",
   },
 ] as const;
+export function cupPhoto(id: (typeof drinks)[number]["id"]) {
+  return `/${id}${id === "butter" || id === "fruty" ? "-cup" : ""}.webp`;
+}
 export const bank = menu.flatMap((group) => group.items);
 export type Item = { name: string; price: number; note?: string };
 export function item(name: string): Item {

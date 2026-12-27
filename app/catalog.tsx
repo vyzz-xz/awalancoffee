@@ -3,9 +3,18 @@ import { useState, useRef } from "react";
 import Image from "next/image";
 import { motion, useReducedMotion } from "motion/react";
 import menu from "./menu.json";
-import { drinks, item, links, external, price, type Item } from "./data";
+import {
+  cupPhoto,
+  drinks,
+  item,
+  links,
+  external,
+  price,
+  type Item,
+} from "./data";
 import { Icon } from "./art";
 import Category from "./category";
+import { Coaster } from "./coaster";
 import { Mark } from "./prints";
 
 function Message({ product }: { product: Item }) {
@@ -62,7 +71,7 @@ export default function Catalog() {
     setProduct(p);
     ref.current?.showModal();
   }
-  const desc = drinks.find((d) => d.name === product?.name)?.text;
+  const drink = drinks.find((d) => d.name === product?.name);
   return (
     <>
       <section className="wrap menu" id="menu">
@@ -71,20 +80,23 @@ export default function Catalog() {
         </h2>
         <div className="picks">
           {drinks.map((d) => (
-            <div className="pick-frame" key={d.id}>
+            <div className="pick-frame" data-drink={d.id} key={d.id}>
               <button
                 className="pick"
                 onClick={() => ask(item(d.name))}
                 aria-haspopup="dialog"
               >
                 <span className="swatch">
-                  <Image
-                    src={`/${d.id}.webp`}
-                    width={229}
-                    height={310}
-                    unoptimized
-                    alt=""
-                  />
+                  <Coaster flavor={d.id} />
+                  <span className="pour">
+                    <Image
+                      src={cupPhoto(d.id)}
+                      width={229}
+                      height={310}
+                      unoptimized
+                      alt=""
+                    />
+                  </span>
                 </span>
                 <strong>{d.name}</strong>
                 <span>{price(item(d.name).price)}</span>
@@ -237,6 +249,7 @@ export default function Catalog() {
 
       <dialog
         className="order"
+        data-flavor={drink?.id}
         ref={ref}
         aria-labelledby="order-heading"
         onClose={() => setProduct(null)}
@@ -252,11 +265,26 @@ export default function Catalog() {
           >
             <Icon name="close" />
           </button>
-          <Mark />
-          <h3 id="order-heading">{product?.name}</h3>
-          <b>{product && price(product.price)}</b>
-          <p>{desc || product?.note}</p>
-          {product && <Message product={product} />}
+          {drink ? (
+            <div className="tasting" aria-hidden="true">
+              <Coaster flavor={drink.id} detail />
+              <Image
+                src={cupPhoto(drink.id)}
+                width={260}
+                height={348}
+                alt=""
+                unoptimized
+              />
+            </div>
+          ) : (
+            <Mark />
+          )}
+          <div className="tasting-copy">
+            <h3 id="order-heading">{product?.name}</h3>
+            <b>{product && price(product.price)}</b>
+            <p>{drink?.text || product?.note}</p>
+            {product && <Message key={product.name} product={product} />}
+          </div>
         </div>
       </dialog>
     </>

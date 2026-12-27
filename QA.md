@@ -1,3 +1,35 @@
+# V8 | Gelas dari poster ke meja
+
+- PASS produksi lokal, Chrome: build Next, ESLint tanpa warning, tsc, 5 tes Node, gesture, motion, polish, prints dan journey. Bukan uji perangkat fisik.
+- PASS tampilan: 320×568, 375×812, 390×844, 667×320, 738×740, 768×1024, 820×655, 1024×768, 1440×900, 1536×740, 1920×925. Tidak ada overflow halaman atau error console pada pemeriksaan. Kontras marun/krem 13,27:1.
+- PASS interaksi: navbar dan hamburger, Menu, lima detail (gambar, nama dan harga sesuai pilihan), fokus Buka DM, Escape kembali ke produk, pencarian dan filter kategori, pembesaran papan menu, album dan footer. Tautan Maps diuji tujuan href dan hit-test tanpa menelusuri rute eksternal. Tidak mengirim DM.
+- PASS transisi: cek bolak-balik dan overlap judul/label pada 390 dan 1440. Resize 390, 541, 540, 820, 1440, 320, 390. Preferensi gerak berubah saat halaman aktif. Decode foto album, Roastery, Booth dan akses Maps dengan dan tanpa JS di 390.
+- Transfer awal lokal, termasuk HTML, 3 cold starts per lebar: V7 599 KiB, V8 549 KiB. Median LCP Chrome 390×844 (CPU 4×, latency 80 ms, 500000 B/s): 1300 ke 1128 ms. Desktop 1440×900: 916 ke 920 ms. CLS V8 0 pada enam pengukuran. Data simulasi, bukan metrik lapangan.
+- Pada 3G sintetis (380 ms, 110000 B/s), Chrome awalnya mengambil thumbnail t0 dan t1 dari hero 390. Setelah pembatasan media, 390 dan 667 mentransfer 549 KiB, 320 reduced motion 504 KiB sebelum scroll. Foto asli muncul saat mendekati album. Anggaran tes 585 KiB, tidak termasuk aset yang baru diminta sesudah scroll.
+
+# V7 | Tatakan, album dan kertas footer
+
+- Chrome lokal, build produksi Next, ESLint, tsc, lima tes Node, gesture, motion, polish dan prints lulus. Belum diuji di HP fisik.
+- Cek tampilan album pada 320×568, 375×812, 390×844, 667×320, 738×740, 768×1024, 820×655, 1024×768, 1440×900, 1536×740 dan 1920×925. Tidak ada overflow horizontal dokumen pada sampel itu.
+- `node.exe tests/prints.cjs` memeriksa motif unik, fraksi uap SVG, penanda progres, gerak maju dan balik, tinggi halaman dan hit-test. Offset kertas saat 25%, 55% dan 100%: desktop 122/44/0 px, mobile 114/41/0 px, reduced motion tetap 0.
+- Cek tambahan: lima detail minuman, hover desktop, tap mobile, fokus delapan tautan footer, ganti ke reduced motion saat halaman terbuka. Periksa motif dan footer statis tanpa JS di 390×844.
+
+# V6 | Transisi navbar dan footer
+
+- Build produksi lokal di 127.0.0.1:3000. Lint, TypeScript, lima tes Node, gesture, motion dan polish lulus di Chrome. Belum diuji di HP fisik.
+- Navbar: uji 320×568, 375×320, 390×844, 667×320, 760×740, 761×740, 1024×768, 1536×740, 1920×1080. Transparan saat hero dan poster keluar, terisi saat Menu aktif dan transparan lagi ketika kembali. Periksa fokus Kontak setelah Lokasi dalam panel, Escape, resize, forced colors, dan jarak CTA desktop.
+- Footer: enam tujuan internal dibagi menjadi dua kolom yang sejajar. Uji 320, 390 dan 1440px termasuk reduced motion pada 320px. Tidak ada overflow horizontal di sampel tersebut.
+
+# V5 | Navbar, Lokasi dan interaksi
+
+Build lokal Next.js di 127.0.0.1:3000. Lint, typecheck, build, 5 tes awal, gesture, motion dan polish lulus di Chrome. Belum diuji di perangkat fisik.
+
+- Periksa navbar di 320, 390, 667, 760, 761, 1024, 1536 dan 1920px. Uji ukuran logo dan target, jarak ke judul, isi tombol, posisi teks HP, Escape, rotasi, hover dan reduced motion. Uji tap di luar panel dan akses ke Lokasi pada 390×844 dan 667×320. Foto teras hanya muncul di album.
+- Aturan kontrol umum sempat menimpa ukuran dan posisi teks mobile. Gaya tautan kini di navigation.css. Di 390×844, teks berukuran 29,25px dan tinggi baris sekitar 63px. Tes polish memeriksa posisi label serta kontras piksel ikon saat menu tertutup dan terbuka dengan forced colors. Kedua ikon semula hilang dan kini terlihat dengan warna sistem ButtonText.
+- Uji ulang filter: dalam reproduksi 320px setelah memilih Dessert, membuka dengan ArrowDown lalu Home dan Enter, pointerenter saat daftar bergeser pernah mengembalikan pilihan lama (6 gagal dari 10). Setelah beralih ke pointermove: 0 gagal dari 10. Tes gesture menunggu dua frame setelah Home dan menguji pilihan serta 45 hasil.
+- Pada pengukuran tampilan V5, probe 10 viewport 320–1920px tidak menemukan lebar dokumen berlebih. Scrub 320, 375, 390, 768 dan 1440px: puncak overflow 0px. Axe tidak melaporkan temuan di awal dan pada filter di 320, 390 dan 1440px. Cek visual dan keyboard tetap diperlukan.
+- Benchmark tampilan sebelum perbaikan terakhir filter: resource awal 582 KiB (V4) dan 583 KiB (V5), 22 request dan CLS 0 pada 375, 390 dan 1440px. Pengukuran laboratorium lokal, bukan jaminan FPS atau Core Web Vitals di lapangan.
+
 # V4 | Verifikasi lokal di Chrome
 
 Build produksi lokal di `127.0.0.1:3000`. `pnpm build`, `pnpm lint`, `pnpm typecheck` dan `TEST_URL=http://127.0.0.1:3000 pnpm test` lulus, termasuk 5 tes harga, aset, jam dan HTML. Bukan deployment.

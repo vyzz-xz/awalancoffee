@@ -36,7 +36,7 @@
       assert.equal(await l(".row:visible").count(), 0);
       await p.mouse.wheel(0, 240);
       await wait(510);
-      assert.equal(await l("header").getAttribute("data-dock"), "true");
+      assert.equal(await l("header").getAttribute("data-dock"), "false");
       if (width < 900) {
         await click(".toggle");
         await p.keyboard.press("Escape");
@@ -45,6 +45,7 @@
       }
       await click('header nav [href="#menu"]');
       await wait(980);
+      assert.equal(await l("header").getAttribute("data-dock"), "true");
       assert.equal(await l("nav [aria-current]").innerText(), "Menu");
       await l(".pick").first().tap();
       assert.ok(await l(".order").isVisible());
@@ -88,6 +89,17 @@
       await picker.focus();
       await p.keyboard.press("ArrowDown");
       await p.keyboard.press("Home");
+      // Let the list move under the stationary cursor before confirming.
+      await p.evaluate(
+        () =>
+          new Promise((resolve) =>
+            requestAnimationFrame(() => requestAnimationFrame(() => resolve())),
+          ),
+      );
+      assert.equal(
+        await picker.getAttribute("aria-activedescendant"),
+        "option-0",
+      );
       await p.keyboard.press("Enter");
       assert.equal(await l(".row").count(), 45);
       await p.keyboard.press("Escape");
@@ -109,7 +121,26 @@
       await p.keyboard.press("Escape");
       await go("#lokasi");
       assert.equal(await l("header nav [aria-current]").innerText(), "Lokasi");
-      assert.ok((await l("footer nav a").count()) >= 4);
+      await go("footer");
+      const targets = await l("footer nav a").evaluateAll((links) =>
+        links.map((a) => {
+          const r = a.getBoundingClientRect();
+          return {
+            ok: !!document.getElementById(a.hash.slice(1)),
+            x: Math.round(r.left + r.width / 2),
+            y: Math.round(r.top),
+            h: r.height,
+          };
+        }),
+      );
+      assert.ok(targets.every((t) => t.ok && t.h >= 44));
+      assert.equal(new Set(targets.map((t) => t.x)).size, 2);
+      for (const y of new Set(targets.map((t) => t.y)))
+        assert.equal(
+          targets.filter((t) => t.y === y).length,
+          2,
+          "unpaired footer link",
+        );
       await click('footer nav [href="#menu"]');
       await wait(1200);
       assert.equal(await l("header nav [aria-current]").innerText(), "Menu");

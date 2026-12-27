@@ -169,8 +169,8 @@ export default function Category({
                 aria-selected={i === selected}
                 data-current={i === current}
                 tabIndex={-1}
-                onPointerEnter={(e) => {
-                  if (e.pointerType === "mouse") setCurrent(i);
+                onPointerMove={(e) => {
+                  if (e.pointerType === "mouse" && current !== i) setCurrent(i);
                 }}
                 onMouseDown={(e) => e.preventDefault()}
                 onClick={() => pick(i)}

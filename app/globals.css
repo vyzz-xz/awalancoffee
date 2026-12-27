@@ -1,5 +1,9 @@
 @import "tailwindcss";
 @import "./motion.css";
+@import "./navigation.css";
+@import "./interactions.css";
+@import "./sketchbook.css";
+@import "./journey.css";
 @theme inline {
   --color-maroon: #58000d;
   --color-paper: #fefefe;
@@ -38,16 +42,14 @@ button {
   transition:
     color 0.25s,
     background 0.25s,
-    transform 0.25s var(--speed);
+    transform 0.25s var(--speed),
+    scale 0.24s var(--speed);
 }
 button:disabled {
   opacity: 0.55;
   cursor: not-allowed;
 }
-a:active,
-button:active {
-  transform: scale(0.97);
-}
+
 .skip {
   position: fixed;
   left: 10px;
@@ -127,7 +129,6 @@ address {
 .round,
 .link,
 .base nav a,
-.mast nav a,
 .dismiss,
 .book-head button,
 .board-help button {
@@ -153,109 +154,38 @@ address {
   width: 44px;
   flex: none;
 }
-.btn:hover,
-.round:hover,
 .solid {
   color: var(--bg);
   background: var(--fg);
   border-color: var(--fg);
 }
-.solid:hover {
-  background: transparent;
-  color: var(--fg);
-}
-.link:hover,
-.base nav a:hover {
-  text-decoration: underline;
-  text-underline-offset: 5px;
-}
-.link svg {
-  transition: transform 0.24s;
-}
-.link:hover svg {
-  transform: translate(2px, -2px);
-}
-.mast {
-  position: fixed;
-  z-index: 20;
-  top: clamp(12px, 2.3svh, 32px);
-  left: 50%;
-  translate: -50%;
-  display: grid;
-  grid-template-columns: 1fr auto 1fr;
-  align-items: center;
-  width: min(88%, 1510px);
-  padding: 6px 0;
-  color: var(--cream);
-  --fg: var(--cream);
-  --bg: var(--ink);
-  border-radius: 60px;
-  transition:
-    width 0.48s var(--speed),
-    padding 0.4s,
-    background 0.24s,
-    top 0.4s,
-    box-shadow 0.4s;
-}
-.mast[data-dock="true"],
-.mast:has([aria-expanded="true"]) {
-  top: 10px;
-  background: var(--ink);
-  padding: 6px 10px 6px 20px;
-  width: min(94%, 920px);
-  box-shadow:
-    0 5px 22px #33000c20,
-    inset 0 0 0 1px #ffe4c550;
-}
-.wordmark {
-  justify-self: start;
-  min-width: 44px;
-  min-height: 44px;
-}
-.wordmark img {
-  width: clamp(46px, 3.7vw, 64px);
-  transition: width 0.35s;
-}
-.mast[data-dock="true"] img {
-  width: 41px;
-}
-.contact {
-  justify-self: end;
-  min-height: 44px;
-  padding: 0 1.3em;
-}
-.contact svg {
-  width: 17px;
-}
-.mast nav,
-.base nav,
-.social {
-  display: flex;
-  gap: clamp(18px, 2.8vw, 46px);
-}
-.mast nav a {
-  position: relative;
-}
-.mast nav a:after {
-  content: "";
-  height: 1.5px;
-  background: currentColor;
-  position: absolute;
-  bottom: 3px;
-  left: 0;
-  right: 0;
-  transform: scaleX(0);
-  transition: transform 0.2s;
-}
-.mast nav a:is([aria-current], :hover):after {
-  transform: scaleX(1);
-}
-.mast .toggle {
-  display: none;
-}
+
 .hero {
   position: relative;
   background: var(--ink);
+}
+/* Keep the poster legible under a clear header as the cups scroll past. */
+.hero::before {
+  --fade-height: calc(124px + env(safe-area-inset-top));
+  content: "";
+  display: block;
+  position: sticky;
+  top: 0;
+  z-index: 5;
+  height: var(--fade-height);
+  margin-bottom: calc(-1 * var(--fade-height));
+  pointer-events: none;
+  background: linear-gradient(
+    to bottom,
+    #58000df5 0%,
+    #58000de8 58%,
+    transparent
+  );
+  opacity: 0;
+  transition: opacity 0.15s ease-out;
+}
+.mast[data-exit="true"] + main .hero::before {
+  opacity: 1;
 }
 .poster {
   height: 100svh;
@@ -273,7 +203,7 @@ address {
   opacity: 0.09;
 }
 .intro {
-  padding-top: clamp(91px, 13.2svh, 172px);
+  padding-top: clamp(106px, 14svh, 172px);
   position: relative;
   z-index: 3;
   width: 94%;
@@ -395,41 +325,6 @@ address {
   height: 100%;
 }
 @media (max-width: 760px) {
-  .mast {
-    grid-template-columns: 1fr auto auto;
-    gap: 12px;
-    top: 10px;
-  }
-  .mast .toggle {
-    display: flex;
-    grid-column: 3;
-    grid-row: 1;
-    border: 0;
-  }
-  .mast .contact {
-    grid-column: 2;
-    grid-row: 1;
-  }
-  .mast nav {
-    display: none;
-    position: absolute;
-    top: calc(100% + 6px);
-    right: 0;
-    width: 100%;
-    background: var(--ink);
-    padding: 16px;
-    border-radius: 26px;
-    box-shadow: 0 12px 20px #33000c22;
-    max-height: calc(100dvh - 98px);
-    overflow: auto;
-  }
-  .mast nav[data-open="true"] {
-    display: grid;
-    gap: 8px;
-  }
-  .wordmark img {
-    width: 43px;
-  }
   .intro {
     padding-top: clamp(90px, 16svh, 170px);
   }
@@ -491,7 +386,7 @@ address {
 }
 @media (max-height: 650px) {
   .intro {
-    padding-top: 83px;
+    padding-top: 90px;
   }
   .intro h1 {
     font-size: min(12.8vw, 10.5svh);
@@ -541,31 +436,7 @@ address {
   isolation: isolate;
   margin-bottom: 14px;
 }
-.swatch:before {
-  content: "";
-  position: absolute;
-  inset: 9% 0 0;
-  border-radius: 50% 50% 48% 52%;
-  background: var(--paper);
-  z-index: -1;
-  transform: rotate(-12deg);
-  transition: transform 0.45s var(--speed);
-}
-.pick-frame {
-  --paper: #f3c887;
-}
-.pick-frame:nth-child(2) {
-  --paper: #bcc988;
-}
-.pick-frame:nth-child(3) {
-  --paper: #e7a08a;
-}
-.pick-frame:nth-child(4) {
-  --paper: #f3c075;
-}
-.pick-frame:nth-child(5) {
-  --paper: #dda4a7;
-}
+
 .pick-frame:nth-child(even) {
   margin-top: 4vw;
 }
@@ -580,17 +451,11 @@ address {
   filter: drop-shadow(1px 9px 5px #48051033);
   transition:
     scale 0.4s,
-    rotate 0.4s;
+    rotate 0.4s,
+    translate 0.45s var(--speed);
 }
 .pick-frame:nth-child(even) img {
   rotate: 7deg;
-}
-.pick:is(:hover, :focus-visible) img {
-  scale: 1.09;
-  rotate: 0deg;
-}
-.pick:hover .swatch:before {
-  transform: rotate(8deg) scale(0.94);
 }
 .pick strong {
   font: 400 clamp(24px, 2.5vw, 46px)/1.12 var(--serif);
@@ -706,9 +571,6 @@ address {
   scale: 1.07;
   transition: scale 0.55s var(--speed);
 }
-.print:hover img {
-  scale: 1.15;
-}
 .film-line {
   height: 2px;
   background: #58000d33;
@@ -767,9 +629,6 @@ address {
   margin: 26px 0 22px;
   max-width: 44ch;
 }
-.prose .link {
-  border-bottom: 1px solid;
-}
 .event-photo {
   position: relative;
   rotate: 3deg;
@@ -777,10 +636,12 @@ address {
   background: #fffbf2;
   box-shadow: 0 12px 36px #4e081322;
 }
-.event-photo span,
-.postcard > span {
+.event-photo span {
   display: block;
   font: 500 clamp(25px, 2.45vw, 42px)/1.55 var(--note);
+}
+.event-crop {
+  overflow: clip;
 }
 .event-photo img {
   width: 100%;
@@ -791,43 +652,38 @@ address {
   background: var(--ink);
 }
 .visit {
-  padding-top: var(--space);
+  scroll-margin-top: -84px;
+  padding-top: max(104px, var(--space));
   overflow: clip;
 }
+
 .visit-layout {
   display: grid;
-  grid-template-columns: 1fr 1.12fr 1fr;
+  grid-template-columns: 1fr 1fr;
+  gap: clamp(56px, 10vw, 170px);
   align-items: center;
-  gap: 5%;
+  max-width: 1180px;
 }
-.postcard {
-  position: relative;
-  rotate: -4deg;
-  text-align: center;
+.directions h2 {
+  font-size: clamp(72px, 7.8vw, 116px);
+  line-height: 0.96;
 }
-.window {
-  border-radius: 50% 50% 2px 2px;
-  overflow: hidden;
-  aspect-ratio: 1.02;
-  outline: 1px solid;
-  outline-offset: 7px;
+.directions h2 em {
+  display: block;
 }
-.window img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  scale: 1.18;
+.directions address {
+  margin-block: 30px 24px;
 }
-.postcard > span {
-  margin-top: 14px;
+.receipt {
+  font-variant-numeric: tabular-nums;
 }
-.postmark {
-  position: absolute;
-  right: -8%;
-  top: 2%;
-  width: 29%;
-  color: var(--ink);
-  rotate: 14deg;
+.receipt dd {
+  white-space: nowrap;
+}
+.receipt a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
 }
 .receipt h3 {
   display: flex;
@@ -870,10 +726,7 @@ address {
   margin-top: 8px;
   font-size: 14px;
 }
-.receipt a {
-  text-decoration: underline;
-  text-underline-offset: 4px;
-}
+
 .trail {
   margin: 2vw 0 0;
   width: 100%;
@@ -884,59 +737,130 @@ address {
   stroke-dasharray: 1;
 }
 footer {
-  padding: 24px 0 clamp(24px, 3vw, 68px);
+  --stamp: clamp(84px, 8.8vw, 126px);
+  padding-top: calc(var(--stamp) * 0.66);
 }
-.base,
-.social {
-  display: flex;
-  justify-content: space-between;
+.footer-paper {
+  --fg: var(--ink);
+  --bg: var(--cream);
+  position: relative;
+  color: var(--ink);
+  background: var(--cream);
+  border-radius: clamp(34px, 6vw, 110px) clamp(34px, 6vw, 110px) 0 0;
+  padding: calc(var(--stamp) * 0.5 + 18px) 0
+    max(24px, env(safe-area-inset-bottom));
+}
+.footer-stamp {
+  position: absolute;
+  left: 50%;
+  top: 0;
+  translate: -50% -50%;
+  width: var(--stamp);
+  border-radius: 50%;
+  background: var(--cream);
+  box-shadow: 0 0 0 4px var(--cream);
+  rotate: -10deg;
+}
+.footer-stamp svg {
+  display: block;
+  width: 100%;
+}
+.base {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-areas: "brand brand" "shop visit" "social social";
   align-items: center;
-  gap: 24px;
+  row-gap: 18px;
+  max-width: 540px;
+  text-align: center;
 }
-.base nav {
-  flex-wrap: wrap;
-  gap: 0 clamp(15px, 2vw, 34px);
+.footer-brand {
+  grid-area: brand;
 }
 .signature {
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  gap: 0;
-  font: 830 min(16.6vw, 283px)/0.93 var(--sans);
-  letter-spacing: -0.065em;
-  margin-top: 3vw;
+  font: 400 clamp(46px, 13.2vw, 72px)/1.12 var(--serif);
+  letter-spacing: -0.04em;
   overflow: clip;
-  padding: 0 0 0.05em;
+  padding-bottom: 0.12em;
 }
-.signature img {
-  width: 0.71em;
-  margin-left: 0.16em;
+.signature > * {
+  display: inline-block;
 }
-@media (max-width: 1030px) {
-  .visit-layout {
-    grid-template-columns: 1fr 1fr;
-    gap: 38px 9%;
+.footer-note {
+  font: 500 clamp(21px, 5.6vw, 26px)/1.25 var(--note);
+}
+.base nav {
+  display: grid;
+  justify-items: center;
+}
+.base nav:first-of-type {
+  grid-area: shop;
+}
+.base nav:last-of-type {
+  grid-area: visit;
+}
+.base nav a {
+  min-width: 60px;
+  font-size: clamp(15px, 1.1vw, 18px);
+  font-weight: 680;
+}
+.social {
+  grid-area: social;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(24px, 3.3vw, 52px);
+  padding-top: 14px;
+  border-top: 1px solid #58000d3d;
+}
+.social .link {
+  font-size: clamp(14px, 1vw, 17px);
+}
+#booth {
+  scroll-margin-top: 24px;
+}
+@media (min-width: 761px) {
+  .base {
+    max-width: 1230px;
+    grid-template-columns: 1fr 2.5fr 1fr;
+    grid-template-areas: "shop brand visit" "social social social";
+    row-gap: clamp(26px, 3vw, 55px);
   }
-  .postcard {
-    grid-column: 2;
-    grid-row: 1/3;
+  .signature {
+    font-size: clamp(56px, 6vw, 100px);
   }
-  .directions h2 {
-    font-size: clamp(48px, 6vw, 72px);
+  .footer-note {
+    font-size: clamp(24px, 2vw, 34px);
   }
-  .receipt {
-    max-width: 440px;
+  .footer-paper {
+    padding-block: calc(var(--stamp) * 0.5 + 34px) 28px;
   }
-  .directions address {
-    margin: 18px 0;
+  .base nav {
+    gap: 4px;
   }
-  .directions .btn {
-    padding-inline: 18px;
+  .social {
+    padding-top: 20px;
   }
 }
 @media (max-width: 760px) {
-  .story-head,
-  .base {
+  .directions h2 {
+    font-size: clamp(48px, 12.8vw, 78px);
+  }
+  .directions h2 em {
+    display: inline-block;
+  }
+  .directions address {
+    margin-block: 18px 20px;
+  }
+  .receipt dl div {
+    flex-wrap: wrap;
+  }
+  .receipt h3 {
+    font-size: 40px;
+  }
+}
+@media (max-width: 760px) {
+  .story-head {
     align-items: start;
     flex-direction: column;
     gap: 18px;
@@ -957,12 +881,6 @@ footer {
     gap: 40px;
     max-width: 520px;
   }
-  .postcard {
-    grid-row: auto;
-    grid-column: auto;
-    width: 84%;
-    margin: 14px auto 0;
-  }
   .event-photo {
     grid-row: 1;
     width: 90%;
@@ -971,30 +889,12 @@ footer {
   .prose p {
     margin: 15px 0 10px;
   }
-  .receipt {
-    width: 100%;
-    max-width: none;
-  }
-  .base nav {
-    gap: 0 18px;
-  }
-  .base {
-    gap: 5px;
-  }
-  .signature {
-    margin-top: 28px;
-  }
+
   .trail {
     margin-top: 16px;
   }
-  .window {
-    aspect-ratio: 1.28;
-  }
   .booth {
     margin-top: 70px;
-  }
-  .postmark {
-    width: 26%;
   }
 }
 @media (max-height: 710px) {
@@ -1097,7 +997,6 @@ dialog[open] {
   padding-inline: 16px;
   border-radius: 40px;
 }
-.book-head button:hover,
 .book-head button[aria-pressed="true"] {
   background: var(--ink);
   color: var(--cream);
@@ -1109,10 +1008,7 @@ dialog[open] {
   justify-content: space-between;
   padding: 4px 20px 8px;
 }
-.board-help button {
-  text-decoration: underline;
-  text-underline-offset: 4px;
-}
+
 .paper-scroll {
   max-height: calc(92dvh - 130px);
   overflow: auto;
@@ -1178,9 +1074,6 @@ dialog[open] {
   font-size: 15px;
   min-height: 50px;
   padding-block: 6px;
-}
-.row:hover {
-  background: #f6dcbf;
 }
 .row small {
   display: block;

@@ -1,7 +1,8 @@
+import { BeanJourney, LojiSketch, Pocket } from "./journey";
 import Gallery from "./gallery";
 import { Hours } from "./visit";
 import { Wave, Orbit, Seal } from "./prints";
-import Image from "next/image";
+import { NearPhoto } from "./near-photo";
 import { links, site } from "./data";
 import { Icon, Flourish, Bean } from "./art";
 import Navigation from "./navigation";
@@ -53,7 +54,10 @@ export default function Home() {
                   </em>
                 </span>
               </h1>
-              <p>Kopi arabika, matcha, dan teman ngemil di Loji, Karawang.</p>
+              <p>
+                Kopi arabika, matcha, dan teman ngemil di Pangkalan loji,
+                Karawang.
+              </p>
               <div className="actions">
                 <a className="btn solid" href="#menu">
                   Lihat Menu
@@ -73,7 +77,7 @@ export default function Home() {
           <section className="roast wrap grid items-center">
             <div className="brew">
               <div className="photo">
-                <Image
+                <NearPhoto
                   src="/lime.webp"
                   alt="Biji kopi Lime Bloom dari Awalan Roastery"
                   width={800}
@@ -99,8 +103,9 @@ export default function Home() {
                 Katalog Awalan Roastery <Icon name="out" />
               </a>
             </div>
+            <BeanJourney />
           </section>
-          <section className="booth wrap">
+          <section id="booth" className="booth wrap">
             <div className="prose">
               <h2>
                 <span>Awalan</span> <em>di acaramu.</em>
@@ -113,14 +118,19 @@ export default function Home() {
                 Tanya booth kopi <Icon name="out" />
               </a>
             </div>
-            <div className="event-photo">
-              <Image
-                width={1100}
-                height={733}
-                src="/booth.webp"
-                alt="Tim Awalan melayani tamu pernikahan di booth kopi"
-              />
-              <span aria-hidden="true">Kopi untuk tamu</span>
+            <div className="envelope">
+              <div className="event-photo">
+                <div className="event-crop">
+                  <NearPhoto
+                    width={1100}
+                    height={733}
+                    src="/booth.webp"
+                    alt="Tim Awalan melayani tamu pernikahan di booth kopi"
+                  />
+                </div>{" "}
+                <span aria-hidden="true">Kopi untuk tamu</span>
+              </div>
+              <Pocket />
             </div>
           </section>
         </div>
@@ -140,24 +150,11 @@ export default function Home() {
                 <br />
                 Karawang, Jawa Barat
               </address>
-              <a className="btn solid" href={links.maps} {...away}>
+              <a className="btn solid route" href={links.maps} {...away}>
                 <Icon name="pin" />
                 Buka Google Maps
               </a>
-            </div>
-            <div className="postcard">
-              <div className="window">
-                <Image
-                  src="/album/5.webp"
-                  alt="Suasana teras Awalan Coffee di Loji pada malam hari"
-                  width={1276}
-                  height={718}
-                />
-              </div>
-              <div className="postmark">
-                <Seal id="visit-seal" />
-              </div>
-              <span>Ketemu di sini!</span>
+              <LojiSketch />
             </div>
             <Hours />
           </div>
@@ -178,39 +175,35 @@ export default function Home() {
         </section>
       </main>
       <footer className="wine">
-        <div className="wrap">
-          <div className="base">
-            <nav aria-label="Navigasi bawah">
-              {Object.entries({
-                beranda: "Beranda",
-                menu: "Menu",
-                cerita: "Cerita Kami",
-                layanan: "Roastery & Acara",
-                lokasi: "Lokasi",
-              }).map(([id, t]) => (
-                <a key={id} href={"#" + id}>
-                  {t}
-                </a>
-              ))}
+        <div className="footer-paper">
+          <div className="footer-stamp">
+            <Seal id="footer-seal" />
+          </div>
+          <div className="wrap base">
+            <div className="footer-brand">
+              <p className="signature">
+                <span>Awalan</span> <em>Coffee</em>
+              </p>
+              <p className="footer-note">Setiap cerita memiliki Awalan.</p>
+            </div>
+            <nav aria-label="Tentang kedai">
+              <a href="#beranda">Beranda</a>
+              <a href="#menu">Menu</a>
+              <a href="#cerita">Cerita Kami</a>
+            </nav>
+            <nav aria-label="Layanan dan lokasi">
+              <a href="#layanan">Roastery</a>
+              <a href="#booth">Coffee Booth</a>
+              <a href="#lokasi">Lokasi</a>
             </nav>
             <div className="social">
               <a href={links.instagram} className="link" {...away}>
-                <Icon name="instagram" />
-                Instagram
+                <Icon name="instagram" /> Instagram
               </a>
               <a href={links.tiktok} className="link" {...away}>
-                <Icon name="tiktok" />
-                TikTok
+                <Icon name="tiktok" /> TikTok
               </a>
             </div>
-          </div>
-          <div className="signature" role="img" aria-label="Awalan Coffee">
-            {"AWALAN".split("").map((c, i) => (
-              <span key={i} aria-hidden="true">
-                {c}
-              </span>
-            ))}
-            <Image width={193} height={171} alt="" src="/mark.webp" />
           </div>
         </div>
       </footer>

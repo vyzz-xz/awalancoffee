@@ -1,0 +1,254 @@
+.btn,
+.round:not(.dismiss),
+.book-head [data-tab],
+.row {
+  position: relative;
+  isolation: isolate;
+  overflow: clip;
+}
+.dismiss {
+  isolation: isolate;
+  overflow: clip;
+}
+.btn:before,
+.round:before,
+.book-head [data-tab]:before,
+.row:before {
+  content: "";
+  pointer-events: none;
+  position: absolute;
+  inset: -28% -6%;
+  z-index: -1;
+  border-radius: 50%;
+  background: #58000d12;
+  transform: translateY(106%);
+  transition: transform 0.46s var(--speed);
+}
+.btn.solid:before {
+  background: #822736;
+}
+.wine .btn:before,
+.mast .round:before {
+  background: #fff1db24;
+}
+:is(.mast, .wine) .btn.solid:before {
+  background: #ffd3a2;
+}
+.btn:focus-visible,
+.round:focus-visible,
+.book-head [data-tab]:focus-visible {
+  outline-color: var(--fg);
+  outline-offset: 3px;
+}
+.btn svg,
+.round svg,
+.link svg,
+.row svg,
+.book-head svg,
+.board-help svg,
+.mast nav span,
+.social svg,
+#categories small {
+  transition: transform 0.38s var(--speed);
+}
+.link,
+.base nav a,
+.board-help button,
+.receipt a,
+.pick strong {
+  position: relative;
+}
+:where(.link, .base nav a, .board-help button, .receipt a, .pick strong):after {
+  content: "";
+  height: 1.5px;
+  background: currentColor;
+  position: absolute;
+  inset: auto 0 4px;
+  transform: scaleX(0);
+  transform-origin: right;
+  transition: transform 0.4s var(--speed);
+}
+.prose .link:after,
+.board-help button:after,
+.receipt a:after {
+  transform: scaleX(1);
+  height: 1px;
+}
+.pick strong:after {
+  bottom: -2px;
+}
+.album .print {
+  transition:
+    rotate 0.48s var(--speed),
+    transform 0.38s var(--speed);
+}
+.photo img,
+.event-photo,
+.signature > * {
+  transition:
+    scale 0.54s var(--speed),
+    rotate 0.54s var(--speed);
+}
+.board:after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  box-shadow: inset 0 0 0 3px var(--ink);
+  opacity: 0;
+  transition: opacity 0.25s;
+}
+.board {
+  position: relative;
+}
+@media (hover: hover) and (pointer: fine) {
+  :is(.link, .base nav a, .board-help button, .receipt a):hover:after,
+  .pick:is(:hover, :focus-visible) strong:after {
+    transform: scaleX(1);
+    transform-origin: left;
+  }
+  .board[aria-pressed="false"]:hover:after {
+    opacity: 0.7;
+  }
+  .category-trigger:hover {
+    background: var(--ink);
+    color: var(--cream);
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    :is(.btn, .round, .book-head [data-tab]):hover:before {
+      transform: translateY(0) scale(1.3);
+    }
+    .row:before {
+      border-radius: 0;
+      transform: scaleX(0);
+      transform-origin: left;
+      background: #f9e4ca;
+      inset: 0;
+    }
+    .groups .row:hover:before {
+      transform: scaleX(1);
+    }
+    .mast nav a:hover span,
+    .btn:not(:active):hover {
+      transform: translateY(-2px);
+    }
+    .mast .wordmark:hover img {
+      rotate: -10deg;
+      scale: 1.05;
+    }
+    .contact:hover svg,
+    .link:hover svg,
+    .sheet a:hover svg {
+      transform: translate(3px, -3px);
+    }
+    .route:hover svg {
+      animation: pin-hop 0.52s var(--speed) both;
+    }
+    .full-menu:hover svg,
+    .sheet button:hover svg,
+    .book-head [data-tab]:hover svg,
+    #categories button:hover small {
+      transform: scale(1.14) rotate(-9deg);
+    }
+    .round:hover svg {
+      transform: rotate(90deg);
+    }
+    .row:hover svg {
+      transform: translateX(-4px) rotate(-12deg);
+    }
+    :is(.prose .link, .receipt a, .board-help button):hover:after {
+      animation: retrace 0.5s var(--speed);
+    }
+    .picks .pick:is(:hover, :focus-visible) img {
+      scale: 1.1;
+      rotate: 0deg;
+      translate: 0 -3%;
+    }
+    .pick:is(:hover, :focus-visible) .coaster {
+      transform: rotate(7deg) scale(1.03);
+    }
+    .pick:is(:hover, :focus-visible) .coaster svg {
+      opacity: 0.92;
+    }
+    .album .print:is(:hover, :focus-visible) {
+      rotate: 0deg;
+      transform: translateY(-6px);
+    }
+    .print:is(:hover, :focus-visible) img {
+      scale: 1.15;
+    }
+    .roast:has(.link:hover) .photo img,
+    .photo:hover img {
+      scale: 1.07;
+    }
+    .booth:has(.link:hover) .event-photo,
+    .event-photo:hover {
+      rotate: -1deg;
+      scale: 1.02;
+    }
+    .signature > :hover {
+      scale: 0.93;
+      rotate: -4deg;
+    }
+  }
+}
+@keyframes retrace {
+  0%,
+  100% {
+    transform: scaleX(1);
+  }
+  0%,
+  49% {
+    transform-origin: right;
+  }
+  49%,
+  50% {
+    transform: scaleX(0);
+  }
+  50%,
+  100% {
+    transform-origin: left;
+  }
+}
+@keyframes pin-hop {
+  40% {
+    transform: translateY(-5px) rotate(-8deg);
+  }
+  72% {
+    transform: translateY(1px);
+  }
+  100% {
+    transform: none;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  :is(
+    .btn,
+    .toggle,
+    .print,
+    .pick,
+    .link,
+    .round,
+    .row,
+    .book-head button,
+    .board-help button,
+    .category-trigger,
+    #categories button,
+    .mast nav a,
+    .wordmark,
+    .base nav a
+  ):active {
+    scale: 0.96;
+    transition-duration: 0.1s;
+  }
+  .pick:active img {
+    rotate: 0deg;
+    scale: 1.04;
+  }
+  .pick:active .coaster {
+    transform: rotate(4deg) scale(0.95);
+  }
+  .board:active:after {
+    opacity: 1;
+  }
+}

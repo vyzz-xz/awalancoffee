@@ -40,60 +40,175 @@ export default function ScrollEffects() {
         const travel = (section: HTMLElement, stage: HTMLElement) =>
           Math.max(1, section.offsetHeight - stage.offsetHeight);
         const media = gsap.matchMedia();
-        media.add("(min-height:540px)", () => {
-          const reel = scene(
-            hero,
-            "top top",
-            () => `+=${travel(hero, poster)}`,
-            0.22,
-          );
-          const pose = (n: number) => ({
-            x: 0,
-            y: 0,
-            xPercent: () => n * (innerWidth <= 760 ? 86 : 112),
-            yPercent: Math.abs(n) * 16,
-            rotation: n * 13,
-            scale: 1 - Math.abs(n) * 0.17,
-            opacity: Math.abs(n) > 1 ? 0 : 1,
-            zIndex: 5 - Math.abs(n) * 2,
-          });
-          cups.forEach((el, i) => {
-            // Wrap only offstage; the five slots are centered on the second drink.
-            gsap.set(el, pose(((i + 6) % 5) - 2));
-            for (let step = 0; step < 4; step++) {
-              const start = ((i - step + 6) % 5) - 2;
-              const end = start === -2 ? 2 : start - 1;
-              const at = step + 0.035;
-              if (start === -2) {
-                reel.set(el, pose(end), at);
-                continue;
-              }
-              reel.fromTo(
-                el,
-                pose(start),
-                {
-                  ...pose(end),
-                  duration: 0.83,
-                  ease: "power2.inOut",
-                  immediateRender: false,
-                },
-                at,
-              );
-            }
-          });
-          reel
-            .to(".bean-a", { yPercent: 290, rotation: 200, duration: 4 }, 0)
-            .to(".bean-b", { yPercent: -200, rotation: -220, duration: 4 }, 0)
-            .to(".sticker", { rotation: 85, yPercent: -32, duration: 4 }, 0)
-            .to(
-              ".wave",
-              { scaleY: 1.55, transformOrigin: "bottom", duration: 4 },
-              0,
+        media.add(
+          { tall: "(min-height:540px)", twoColumns: "(max-width:540px)" },
+          (context) => {
+            if (!context.conditions?.tall) return;
+            const columns = context.conditions.twoColumns ? 2 : 3;
+            const reel = scene(
+              hero,
+              "top top",
+              () => `+=${travel(hero, poster) * 1.25}`,
+              0.17,
             );
-          scene(hero, () => `top+=${travel(hero, poster)} top`, "bottom top")
-            .to(".intro", { yPercent: -24, scale: 0.94 }, 0)
-            .to(".stage", { yPercent: -50 }, 0);
-        });
+            const pose = (n: number) => ({
+              x: 0,
+              y: 0,
+              xPercent: () => n * (innerWidth <= 760 ? 86 : 112),
+              yPercent: Math.abs(n) * 16,
+              rotation: n * 13,
+              scale: 1 - Math.abs(n) * 0.17,
+              opacity: Math.abs(n) > 1 ? 0 : 1,
+              zIndex: 5 - Math.abs(n) * 2,
+            });
+            cups.forEach((el, i) => {
+              // Wrap only offstage; the five slots are centered on the second drink.
+              gsap.set(el, pose(((i + 6) % 5) - 2));
+              for (let step = 0; step < 5; step++) {
+                const start = ((i - step + 6) % 5) - 2;
+                const end = start === -2 ? 2 : start - 1;
+                const at = step + 0.025;
+                if (start === -2) {
+                  reel.set(el, pose(end), at);
+                  continue;
+                }
+                reel.fromTo(
+                  el,
+                  pose(start),
+                  {
+                    ...pose(end),
+                    duration: 0.95,
+                    ease: "sine.inOut",
+                    immediateRender: false,
+                  },
+                  at,
+                );
+              }
+            });
+            reel
+              .set(".fan", { opacity: 1 }, 5)
+              .to(
+                ".intro h1",
+                {
+                  yPercent: -4,
+                  scale: 0.96,
+                  duration: 4,
+                  transformOrigin: "50% 100%",
+                },
+                0,
+              )
+              .to(
+                ".ink-dash",
+                { rotation: 28, xPercent: -40, yPercent: 36, duration: 4 },
+                0,
+              )
+              .to(".bean-a", { yPercent: 290, rotation: 200, duration: 4 }, 0)
+              .to(".bean-b", { yPercent: -200, rotation: -220, duration: 4 }, 0)
+              .to(".sticker", { rotation: 85, yPercent: -32, duration: 4 }, 0)
+              .to(
+                ".wave",
+                { scaleY: 1.55, transformOrigin: "bottom", duration: 4 },
+                0,
+              );
+            // The last turn happens as the poster leaves, returning the first three drinks to menu order.
+            const handoff = scene(
+              hero,
+              () => `top+=${travel(hero, poster)} top`,
+              "bottom top",
+              0.17,
+            );
+            handoff
+              .to(".intro", { yPercent: -24, scale: 0.94 }, 0)
+              .to(
+                ".sticker,.ink-dash,.fan .bean",
+                { opacity: 0, duration: 0.18 },
+                0,
+              )
+              .to(".cup-slot img", { opacity: 0, duration: 0.045 }, 0.28)
+              .fromTo(
+                ".menu h2",
+                { opacity: 0 },
+                { opacity: 1, duration: 0.09 },
+                0.735,
+              );
+            const fan = document.querySelector<HTMLElement>(".fan")!;
+            const stage = document.querySelector<HTMLElement>(".stage")!;
+            const menu = document.querySelector<HTMLElement>("#menu")!;
+            // Only fly to the first row. A diagonal to row two would cross the prices.
+            cups.slice(0, columns).forEach((cup, i) => {
+              const side = i - 1;
+              const target = menu.querySelector<HTMLElement>(
+                `[data-drink="${cup.dataset.flavor}"] .swatch`,
+              )!;
+              const pour = target.querySelector<HTMLElement>(".pour")!;
+              const img = pour.querySelector("img")!;
+              // Read the untransformed anchors only on init/refresh, never from the scroll loop.
+              const startX = () =>
+                poster.clientWidth / 2 +
+                (fan.offsetWidth * pose(side).xPercent()) / 100 -
+                target.getBoundingClientRect().left -
+                target.offsetWidth / 2;
+              const startY = () =>
+                stage.offsetTop +
+                fan.offsetHeight * (0.5 + pose(side).yPercent / 100) -
+                poster.offsetHeight -
+                (target.getBoundingClientRect().top -
+                  menu.getBoundingClientRect().top) -
+                target.offsetHeight / 2;
+              const scale = () =>
+                Math.min(
+                  fan.offsetHeight / img.offsetHeight,
+                  fan.offsetWidth / img.offsetWidth,
+                ) * pose(side).scale;
+              handoff
+                .fromTo(
+                  pour,
+                  { opacity: 0 },
+                  { opacity: 1, duration: 0.045 },
+                  0.28,
+                )
+                .fromTo(
+                  pour,
+                  {
+                    x: startX,
+                    y: startY,
+                    scale,
+                    rotation: pose(side).rotation - (i % 2 ? 7 : -7),
+                  },
+                  {
+                    x: 0,
+                    y: 0,
+                    scale: 1,
+                    rotation: 0,
+                    duration: 0.48,
+                    ease: "power1.inOut",
+                  },
+                  0.3,
+                );
+            });
+            scene(".bean-journey", "top 98%", "bottom 71%", 0.2).from(
+              ".bean-journey svg",
+              {
+                scale: 0.55,
+                rotation: -16,
+                y: 13,
+                stagger: 0.32,
+                ease: "power2.out",
+              },
+            );
+            scene(".envelope", "top 95%", "center 57%", 0.23).from(
+              ".event-photo",
+              { rotation: -13, yPercent: 68, scale: 0.9, ease: "power2.out" },
+            );
+            scene(".loji-map", "clamp(top 97%)", "clamp(bottom 72%)", 0.2)
+              .from(".map-line", { strokeDashoffset: 1, autoRound: false }, 0)
+              .from(
+                ".map-pin",
+                { y: -24, opacity: 0, duration: 0.4, ease: "power2.out" },
+                0.68,
+              );
+          },
+        );
         // Keep the trigger in document flow. Animate only its children, in both directions.
         document.querySelectorAll("h2").forEach((heading, i) => {
           const words = heading.querySelectorAll(
@@ -128,21 +243,35 @@ export default function ScrollEffects() {
           ".story-head p",
           ".roast .prose p",
           ".booth .prose p",
-          ".visit address",
         ]) {
           const el = document.querySelector(selector)!;
           scene(el.parentElement!, "clamp(top 91%)", "clamp(center 53%)").from(
             el,
-            { y: 36, ease: "power2.out" },
+            { y: 26, ease: "power2.out" },
           );
         }
         gsap.utils.toArray<HTMLElement>(".pick-frame").forEach((el, i) => {
-          scene(el, "top 99%", "center 77%").from(el.querySelector(".swatch"), {
-            yPercent: 42,
-            rotation: i % 2 ? -20 : 20,
-            scale: 0.6,
-            ease: "power2.out",
-          });
+          scene(el, "top 99%", "center 77%")
+            .from(
+              el.querySelectorAll("strong, .pick > span:last-child"),
+              { y: 13, stagger: 0.1 },
+              0.12,
+            )
+            .from(
+              el.querySelector(".coaster"),
+              {
+                yPercent: 15,
+                rotation: i % 2 ? -20 : 20,
+                scale: 0.6,
+                ease: "power2.out",
+              },
+              0,
+            )
+            .from(
+              el.querySelector(".coaster svg"),
+              { rotation: i % 2 ? 46 : -46, scale: 1.45, ease: "power2.out" },
+              0,
+            );
         });
         const story = document.querySelector<HTMLElement>(".story")!;
         const stage = document.querySelector<HTMLElement>(".story-stage")!;
@@ -161,8 +290,24 @@ export default function ScrollEffects() {
             0.18,
           );
           track
+            .fromTo(".story-garden", { xPercent: 3 }, { xPercent: -3 }, 0)
+            .fromTo(
+              ".jam .thread",
+              { strokeDashoffset: 0.84, autoRound: false },
+              { autoRound: false, strokeDashoffset: 0, duration: 0.84 },
+              0,
+            )
+            .fromTo(
+              ".jam .guitar",
+              { rotation: 9, transformOrigin: "38% 65%" },
+              { rotation: -6 },
+              0,
+            )
+            .to(".story-head h2", { xPercent: 4 }, 0)
             .fromTo(album, { scrollLeft: 0 }, { scrollLeft: distance }, 0)
             .fromTo(".film-line i", { scaleX: 0.1 }, { scaleX: 1 }, 0)
+            .fromTo(".film-pin", { xPercent: 10, x: 0 }, { xPercent: 100 }, 0)
+            .fromTo(".film-bean", { rotation: -38 }, { rotation: 216 }, 0)
             .fromTo(
               ".print:nth-child(odd) img",
               { xPercent: 3 },
@@ -246,40 +391,66 @@ export default function ScrollEffects() {
           .fromTo(
             ".pen",
             { strokeDashoffset: 1 },
-            { strokeDashoffset: 0, duration: 0.22 },
+            { autoRound: false, strokeDashoffset: 0, duration: 0.22 },
             0.25,
           );
-        scene(".booth", "top 99%", "center 57%").from(".event-photo", {
-          rotation: -16,
-          scale: 0.74,
-          yPercent: 24,
-          ease: "power2.out",
+
+        scene(".booth", "center 65%", "bottom top").to(".event-photo img", {
+          scale: 1.08,
+          yPercent: -3,
         });
-        scene(".postcard", "clamp(top bottom)", "clamp(bottom top)")
-          .fromTo(".window img", { yPercent: -6 }, { yPercent: 6 }, 0)
-          .fromTo(".postmark", { rotation: -60 }, { rotation: 48 }, 0);
         scene(".trail", "clamp(top 99%)", "clamp(top 62%)").fromTo(
           ".trail path",
           { strokeDashoffset: 1 },
-          { strokeDashoffset: 0 },
+          { autoRound: false, strokeDashoffset: 0 },
         );
         scene(".checker").fromTo(".checker > div", { x: -32 }, { x: -224 });
-        scene(".visit", "clamp(top bottom)", "clamp(center 58%)").from(
-          ".receipt",
-          { rotation: -11, scale: 0.75, yPercent: 30, ease: "power2.out" },
+        scene(".directions", "clamp(top 95%)", "clamp(center 66%)", 0.24).from(
+          ".directions address",
+          { y: 26, ease: "power2.out" },
         );
-        gsap.from(".signature > *", {
-          yPercent: 110,
-          rotation: 14,
-          stagger: 0.065,
-          duration: 0.72,
-          ease: "power3.out",
-          scrollTrigger: {
-            trigger: ".signature",
-            start: "clamp(top 97%)",
-            toggleActions: "play none none reverse",
+        scene(".receipt", "clamp(top 98%)", "clamp(bottom 86%)", 0.22).from(
+          ".receipt > h3, .receipt > .now, .receipt dl div, .receipt > p",
+          {
+            y: 22,
+            stagger: 0.14,
+            ease: "power2.out",
           },
-        });
+        );
+        // The outer footer keeps its height while the printed sheet slides into place.
+        scene("footer", "clamp(top bottom)", "clamp(bottom bottom)", 0.2)
+          .from(
+            ".footer-paper",
+            {
+              y: () => Math.min(148, innerHeight * 0.16),
+              duration: 0.9,
+              ease: "power1.inOut",
+            },
+            0,
+          )
+          .from(
+            ".footer-stamp",
+            {
+              yPercent: 34,
+              rotation: -40,
+              scale: 0.68,
+              duration: 0.56,
+              ease: "power2.out",
+            },
+            0.22,
+          )
+          .from(".base nav, .base .social", { y: 18, ease: "power2.out" }, 0)
+          .from(
+            ".signature > *",
+            {
+              yPercent: 98,
+              rotation: 5,
+              duration: 0.65,
+              stagger: 0.07,
+              ease: "power3.out",
+            },
+            0,
+          );
         return () => media.revert();
       });
       const inView = new IntersectionObserver((entries) => {
@@ -287,7 +458,7 @@ export default function ScrollEffects() {
           entry.target.classList.toggle("running", entry.isIntersecting);
       });
       const loops = document.querySelectorAll(
-        ".fan,.wave,.brew,.checker,.postcard",
+        ".fan,.wave,.brew,.checker,.footer-stamp",
       );
       loops.forEach((el) => inView.observe(el));
       const x = gsap.quickTo(".fan-depth", "x", {

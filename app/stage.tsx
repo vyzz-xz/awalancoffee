@@ -1,7 +1,7 @@
 import Image from "next/image";
 import { Bean } from "./art";
 import { Seal } from "./prints";
-import { drinks } from "./data";
+import { drinks, cupPhoto } from "./data";
 export default function Stage() {
   return (
     <div className="stage" aria-hidden="true">
@@ -10,7 +10,7 @@ export default function Stage() {
           {drinks.map((d, i) => (
             <div className="cup-slot" data-flavor={d.id} key={d.id}>
               <Image
-                src={`/${d.id}.webp`}
+                src={cupPhoto(d.id)}
                 width={260}
                 height={348}
                 alt=""

@@ -6,6 +6,7 @@ const anchors = {
   beranda: "Beranda",
   menu: "Menu",
   cerita: "Cerita Kami",
+  layanan: "Layanan",
   lokasi: "Lokasi",
 };
 export default function Navigation() {
@@ -18,6 +19,7 @@ export default function Navigation() {
     const sections = Object.keys(anchors).map((id) =>
       document.getElementById(id)!,
     );
+    const poster = document.querySelector<HTMLElement>(".hero > .poster")!;
     let frame = 0,
       previous = "";
     function update() {
@@ -37,8 +39,12 @@ export default function Navigation() {
         setActive(id);
         previous = id;
       }
-      const dock = String(scrollY > 45);
+      const dock = String(id !== "beranda");
+      const exiting = String(
+        id === "beranda" && poster.getBoundingClientRect().top < -1,
+      );
       if (el.dataset.dock !== dock) el.dataset.dock = dock;
+      if (el.dataset.exit !== exiting) el.dataset.exit = exiting;
     }
     function queue() {
       if (!frame) frame = requestAnimationFrame(update);
@@ -57,6 +63,9 @@ export default function Navigation() {
   }, []);
   useEffect(() => {
     if (!open) return;
+    const desktop = matchMedia("(min-width: 761px)");
+    const collapse = () => setOpen(false);
+    desktop.addEventListener("change", collapse);
     function outside(e: Event) {
       if (!ref.current?.contains(e.target as Node)) setOpen(false);
     }
@@ -70,44 +79,51 @@ export default function Navigation() {
     document.addEventListener("focusin", outside);
     document.addEventListener("keydown", close);
     return () => {
+      desktop.removeEventListener("change", collapse);
       document.removeEventListener("pointerdown", outside);
       document.removeEventListener("focusin", outside);
       document.removeEventListener("keydown", close);
     };
   }, [open]);
   return (
-    <header
-      className="mast"
-      ref={ref}
-      onClick={(e) => {
-        if ((e.target as Element).closest("a")) setOpen(false);
-      }}
-    >
-      <Wordmark />
-      <button
-        className="toggle round"
-        onClick={() => setOpen(!open)}
-        ref={toggle}
-        aria-expanded={open}
-        aria-label={open ? "Tutup navigasi" : "Buka navigasi"}
-        aria-controls="nav"
+    <>
+      {open && <div className="nav-shade" aria-hidden="true" />}
+      <header
+        className="mast"
+        ref={ref}
+        onClick={(e) => {
+          if ((e.target as Element).closest("a")) setOpen(false);
+        }}
       >
-        <Icon name={open ? "close" : "menu"} />
-      </button>
-      <nav id="nav" data-open={open} aria-label="Utama">
-        {Object.entries(anchors).map(([id, title]) => (
-          <a
-            key={id}
-            aria-current={active === id ? "location" : undefined}
-            href={"#" + id}
-          >
-            {title}
+        <Wordmark />
+        <button
+          className="toggle round"
+          onClick={() => setOpen(!open)}
+          ref={toggle}
+          aria-expanded={open}
+          aria-label={open ? "Tutup navigasi" : "Buka navigasi"}
+          aria-controls="nav"
+        >
+          <span aria-hidden="true" />
+        </button>
+        <div className="nav-panel" id="nav" data-open={open}>
+          <nav aria-label="Utama">
+            {Object.entries(anchors).map(([id, title]) => (
+              <a
+                key={id}
+                aria-current={active === id ? "location" : undefined}
+                href={"#" + id}
+              >
+                <span>{title}</span>
+                <Icon name="out" />
+              </a>
+            ))}
+          </nav>
+          <a className="contact btn solid" href={links.instagram} {...external}>
+            Kontak <Icon name="out" />
           </a>
-        ))}
-      </nav>
-      <a className="contact btn" href={links.instagram} {...external}>
-        Kontak <Icon name="out" />
-      </a>
-    </header>
+        </div>
+      </header>
+    </>
   );
 }

@@ -1,7 +1,9 @@
 "use client";
 import { useState, useRef } from "react";
 import Image from "next/image";
+import { NearPhoto } from "./near-photo";
 import { Icon } from "./art";
+import { CoffeeGarden, JamSession } from "./sketches";
 
 const shots = [
   ["Di balik bar", "Barista melayani tamu di meja pesanan"],
@@ -29,10 +31,12 @@ export default function Gallery() {
           ))}
         </div>
         <div className="story-stage">
+          <CoffeeGarden />
           <div className="story-head wrap">
             <h2>
               <span>Cerita</span> <em>kami.</em>
             </h2>
+            <JamSession />
             <p>
               Kalau satu meja di Loji mulai penuh, kami tinggal geser kursi.
               Kadang obrolannya lanjut sampai malam, ditemani petikan gitar.
@@ -52,7 +56,7 @@ export default function Gallery() {
                   }}
                 >
                   <span className="shot">
-                    <Image
+                    <NearPhoto
                       src={`/album/t${i}.webp`}
                       width={728}
                       height={410}
@@ -67,6 +71,18 @@ export default function Gallery() {
           </div>
           <div className="film-line wrap" aria-hidden="true">
             <i />
+            <span className="film-pin">
+              <svg
+                className="film-bean"
+                viewBox="0 0 24 24"
+                fill="currentColor"
+                stroke="#f5ddbc"
+                strokeWidth="2"
+              >
+                <ellipse cx="12" cy="12" rx="8" ry="11" />
+                <path d="M13 1C6 10 19 13 11 23" fill="none" />
+              </svg>
+            </span>
           </div>
         </div>
       </section>

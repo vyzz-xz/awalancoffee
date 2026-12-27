@@ -14,4 +14,4 @@ Gunakan pnpm sesuai `packageManager` di package.json. Jalankan `pnpm install --f
 
 ## Pengujian
 
-Jalankan `pnpm lint` dan `pnpm typecheck`. Dengan server lokal aktif: `TEST_URL=http://127.0.0.1:3000 pnpm test` (Git Bash), `node tests/gesture.cjs`, lalu `node tests/motion.cjs`. Dua yang terakhir memakai Playwright Core dan Chrome lokal. Untuk melihat perubahan, gulir pelan dari atas atau langsung pilih Intip Kedai. Reduced motion memakai tampilan statis dengan album geser manual.
+Jalankan `pnpm lint` dan `pnpm typecheck`. Dengan server lokal aktif: `TEST_URL=http://127.0.0.1:3000 pnpm test` (Git Bash), `node tests/gesture.cjs`, `node tests/motion.cjs`, lalu `node tests/polish.cjs` untuk ukuran, hover dan fokus navbar. Tiga yang terakhir memakai Playwright Core dan Chrome lokal. Untuk melihat perubahan, gulir pelan dari atas atau langsung pilih Intip Kedai. Reduced motion memakai tampilan statis dengan album geser manual.
