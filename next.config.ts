@@ -10,6 +10,7 @@ const headers = {
     "base-uri 'none'; object-src 'none'; frame-ancestors 'none'; form-action 'none'; frame-src 'none'; img-src 'self' data: blob:; font-src 'self'; script-src-attr 'none'",
 };
 const config: NextConfig = {
+  allowedDevOrigins: ['10.107.95.40'],
   poweredByHeader: false,
   devIndicators: false,
   images: { unoptimized: true },

@@ -32,7 +32,7 @@ const description =
 export const metadata: Metadata = {
   title,
   description,
-  icons: { icon: "/icon.png" },
+  icons: { icon: "/icon.png?v=2" },
   ...(site && { metadataBase: new URL(site), alternates: { canonical: "/" } }),
   openGraph: {
     title,
