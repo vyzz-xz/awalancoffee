@@ -1,7 +1,8 @@
 "use client";
 import { useState, useRef } from "react";
+import { flushSync } from "react-dom";
 import Image from "next/image";
-import { motion, useReducedMotion } from "motion/react";
+import { motion } from "motion/react";
 import menu from "./menu.json";
 import {
   cupPhoto,
@@ -13,6 +14,7 @@ import {
   type Item,
 } from "./data";
 import { Icon } from "./art";
+import { useAnimation } from "./preference";
 import Category from "./category";
 import { Coaster } from "./coaster";
 import { Mark } from "./prints";
@@ -56,7 +58,8 @@ export default function Catalog() {
   const [tab, setTab] = useState(0);
   const [zoom, setZoom] = useState(false);
   const [reading, setReading] = useState(false);
-  const reduced = useReducedMotion();
+  const reduced = !useAnimation();
+  const list = useRef<HTMLDivElement>(null);
   const term = query.trim().toLowerCase();
   const groups = menu
     .filter((g) => !group || g.label === group)
@@ -67,23 +70,70 @@ export default function Catalog() {
       ),
     }))
     .filter((g) => g.items.length);
-  function ask(p: Item) {
-    setProduct(p);
-    ref.current?.showModal();
+  function ask(p: Item, source?: HTMLButtonElement) {
+    const from = source?.querySelector("img")?.getBoundingClientRect();
+    const dialog = ref.current!;
+    // Measure only after the selected product is in the native top layer.
+    flushSync(() => setProduct(p));
+    dialog.showModal();
+    const sheet = dialog.querySelector<HTMLElement>(".sheet")!;
+    sheet.scrollTop = 0;
+    if (!from || reduced || innerHeight < 540 || !dialog.animate) return;
+    const to = sheet.querySelector(".tasting img")?.getBoundingClientRect();
+    if (!to?.height || !from.height) return;
+    const rect = dialog.getBoundingClientRect();
+    const x = to.left + to.width / 2,
+      y = to.top + to.height / 2;
+    const dx = from.left + from.width / 2 - x,
+      dy = from.top + from.height / 2 - y;
+    const scale = Math.min(1, from.height / to.height);
+    dialog.animate(
+      [
+        {
+          transformOrigin: `${x - rect.left}px ${y - rect.top}px`,
+          transform: `translate(${dx}px,${dy}px) scale(${scale})`,
+          opacity: 0.65,
+        },
+        { transform: "none", opacity: 1 },
+      ],
+      { duration: 380, easing: "cubic-bezier(.2,.72,.22,1)" },
+    );
   }
   const drink = drinks.find((d) => d.name === product?.name);
   return (
     <>
       <section className="wrap menu" id="menu">
-        <h2>
-          <span>Pilihan</span> <em>Awalan.</em>
-        </h2>
+        <div className="menu-intro">
+          <h2>
+            <span>Pilihan</span> <em>Awalan.</em>
+          </h2>
+          <button
+            className="btn solid full-menu"
+            aria-haspopup="dialog"
+            onClick={() => {
+              flushSync(() => {
+                setTab(matchMedia("(max-width: 760px)").matches ? 2 : 0);
+                setReading(true);
+              });
+              book.current?.showModal();
+              book.current
+                ?.querySelector<HTMLButtonElement>('[aria-pressed="true"]')
+                ?.focus({ preventScroll: true });
+            }}
+          >
+            Menu lengkap <Icon name="expand" />
+          </button>
+          <noscript>
+            <a href="/menu-minuman.png">Menu minuman</a> ·{" "}
+            <a href="/menu-makanan.png">Menu makanan</a>
+          </noscript>
+        </div>
         <div className="picks">
           {drinks.map((d) => (
             <div className="pick-frame" data-drink={d.id} key={d.id}>
               <button
                 className="pick"
-                onClick={() => ask(item(d.name))}
+                onClick={(e) => ask(item(d.name), e.currentTarget)}
                 aria-haspopup="dialog"
               >
                 <span className="swatch">
@@ -104,20 +154,6 @@ export default function Catalog() {
             </div>
           ))}
         </div>
-        <button
-          className="btn solid full-menu"
-          aria-haspopup="dialog"
-          onClick={() => {
-            setReading(true);
-            book.current?.showModal();
-          }}
-        >
-          Menu lengkap <Icon name="expand" />
-        </button>
-        <noscript>
-          <a href="/menu-minuman.png">Menu minuman</a> ·{" "}
-          <a href="/menu-makanan.png">Menu makanan</a>
-        </noscript>
       </section>
       <dialog
         ref={book}
@@ -135,10 +171,13 @@ export default function Catalog() {
         }}
       >
         <div className="book-head">
-          {["Minuman", "Makanan", "Cari"].map((name, i) => (
+          {["Minuman", "Makanan", "Daftar"].map((name, i) => (
             <button
               key={name}
               data-tab={i}
+              aria-label={
+                i === 2 ? "Daftar harga dan pencarian" : `Foto menu ${name}`
+              }
               aria-pressed={tab === i}
               onClick={() => {
                 setTab(i);
@@ -190,19 +229,28 @@ export default function Catalog() {
             </div>
           </div>
         )}
-        <div className="list-panel" hidden={tab !== 2}>
+        <div ref={list} className="list-panel" hidden={tab !== 2}>
           <div className="tools">
             <label>
               <Icon name="search" />
               <input
                 type="search"
-                placeholder="Cari menu…"
+                placeholder="Cari menu atau kategori"
                 aria-label="Cari menu"
                 value={query}
-                onChange={(e) => setQuery(e.target.value)}
+                onChange={(e) => {
+                  setQuery(e.target.value);
+                  list.current?.scrollTo(0, 0);
+                }}
               />
             </label>
-            <Category value={group} change={setGroup} />
+            <Category
+              value={group}
+              change={(value) => {
+                setGroup(value);
+                list.current?.scrollTo(0, 0);
+              }}
+            />
             <span role="status">
               {groups.reduce((n, g) => n + g.items.length, 0)} menu
             </span>
@@ -252,7 +300,10 @@ export default function Catalog() {
         data-flavor={drink?.id}
         ref={ref}
         aria-labelledby="order-heading"
-        onClose={() => setProduct(null)}
+        onClose={() => {
+          ref.current?.getAnimations().forEach((a) => a.cancel());
+          setProduct(null);
+        }}
         onClick={(e) => {
           if (e.target === e.currentTarget) ref.current?.close();
         }}

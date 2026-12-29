@@ -8,12 +8,11 @@
   color: var(--dye);
   z-index: -1;
   transform: rotate(-12deg);
-  transition: transform 0.55s var(--speed);
 }
 .coaster svg {
   width: 100%;
   height: 100%;
-  opacity: 0.67;
+  opacity: 0.86;
   transition: opacity 0.35s ease;
 }
 :is(.coaster, .order)[data-flavor="butter"] {

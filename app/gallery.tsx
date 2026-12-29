@@ -123,7 +123,30 @@ export default function Gallery() {
               src={`/album/${zoom}.webp`}
               alt={shots[zoom][1]}
             />
-            <figcaption aria-live="polite">{shots[zoom][0]}</figcaption>
+            <figcaption aria-live="polite">
+              <button
+                type="button"
+                className="round previous"
+                aria-label="Foto sebelumnya"
+                onClick={() => move(-1)}
+              >
+                <Icon />
+              </button>
+              <span>
+                {shots[zoom][0]}{" "}
+                <small>
+                  {zoom + 1} / {shots.length}
+                </small>
+              </span>
+              <button
+                type="button"
+                className="round"
+                aria-label="Foto berikutnya"
+                onClick={() => move(1)}
+              >
+                <Icon />
+              </button>
+            </figcaption>
           </figure>
         )}
       </dialog>

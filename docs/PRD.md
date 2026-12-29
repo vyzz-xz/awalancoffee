@@ -1,4 +1,6 @@
-# Awalan Coffee | Product requirements v8
+# Awalan Coffee | Lingkup produk
+
+Lihat [ringkasan produk](PRODUCT.md) dan [kriteria rilis terbaru](#kriteria-rilis-v9). Bagian versi sebelumnya mencatat perkembangan desain.
 
 ## Masalah dan tujuan
 Orang yang lihat Awalan di TikTok atau Instagram perlu menggulir banyak unggahan sebelum tahu mau pesan apa dan harus ke mana. Satu halaman berbahasa Indonesia di bio memberi mereka pilihan rasa, suasana kedai, jalur untuk tanya pesanan, dan rute ke Jl. Raya Pangkalan, Loji, Karawang.
@@ -41,3 +43,9 @@ Lima minuman punya motif masing-masing. Ilustrasi album dan footer mengikuti scr
 - Lima detail pilihan memakai foto serta motif masing-masing. Harga, deskripsi, salin pesan dan DM tetap tersedia; produk lain menggunakan detail teks.
 - Roastery menampilkan enam tahap, Booth memakai foto undangan, Lokasi memuat ilustrasi tanpa mengarang patokan. Gunakan tautan Maps resmi.
 - Pertahankan kursor native, WebP lokal, data katalog dan akses keyboard. Target transfer produksi saat dibuka di viewport uji: kurang dari 585 KiB termasuk HTML. Tunda media jauh tanpa menghilangkan akses tanpa JavaScript.
+
+## Kriteria rilis V9
+
+- Setelah Lihat Menu, tombol Menu lengkap dapat diketuk tanpa menggulir lagi di HP. Daftar harga langsung terbuka di lebar hingga 760 px, sedangkan gambar menu tersedia di tab Minuman dan Makanan.
+- Nama pada poster mengikuti produk tengah. Motif tatakan terlihat tanpa hover. Detail mengangkat produk yang dipilih, bisa ditutup dengan Escape dan mengembalikan fokus.
+- Album memiliki kontrol dua arah dan nomor foto. Ikon Roastery mengikuti tahap. Tidak ada dependensi baru atau pin tambahan. Pertahankan batas transfer dan fallback V8.

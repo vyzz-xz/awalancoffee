@@ -25,16 +25,23 @@ export default function Stage() {
           </div>
           <Bean className="bean bean-a" />
           <Bean className="bean bean-b" />
-          <svg
-            className="ink-dash"
-            viewBox="0 0 86 70"
-            fill="none"
-            stroke="currentColor"
-            strokeWidth="4"
-            strokeLinecap="round"
-          >
-            <path d="M58 53 18 32m53 6L52 5m-5 61L4 65" />
-          </svg>
+          <div className="cup-caption">
+            {drinks.map((d) => (
+              <span key={d.id} data-note={d.id}>
+                {d.name}
+              </span>
+            ))}
+            <svg
+              viewBox="0 0 58 30"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="2.2"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+            >
+              <path d="M3 4Q12 30 53 21L43 15M53 21L43 28" />
+            </svg>
+          </div>
         </div>
       </div>
     </div>

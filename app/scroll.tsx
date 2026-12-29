@@ -85,6 +85,21 @@ export default function ScrollEffects() {
                 );
               }
             });
+            const notes = gsap.utils.toArray<HTMLElement>("[data-note]");
+            for (let step = 0; step < cups.length; step++) {
+              reel
+                .to(
+                  notes[(step + 1) % cups.length],
+                  { opacity: 0, y: -5, duration: 0.15 },
+                  step + 0.35,
+                )
+                .fromTo(
+                  notes[(step + 2) % cups.length],
+                  { opacity: 0, y: 5 },
+                  { opacity: 1, y: 0, duration: 0.15, immediateRender: false },
+                  step + 0.5,
+                );
+            }
             reel
               .set(".fan", { opacity: 1 }, 5)
               .to(
@@ -95,11 +110,6 @@ export default function ScrollEffects() {
                   duration: 4,
                   transformOrigin: "50% 100%",
                 },
-                0,
-              )
-              .to(
-                ".ink-dash",
-                { rotation: 28, xPercent: -40, yPercent: 36, duration: 4 },
                 0,
               )
               .to(".bean-a", { yPercent: 290, rotation: 200, duration: 4 }, 0)
@@ -120,13 +130,13 @@ export default function ScrollEffects() {
             handoff
               .to(".intro", { yPercent: -24, scale: 0.94 }, 0)
               .to(
-                ".sticker,.ink-dash,.fan .bean",
+                ".sticker,.cup-caption,.fan .bean",
                 { opacity: 0, duration: 0.18 },
                 0,
               )
               .to(".cup-slot img", { opacity: 0, duration: 0.045 }, 0.28)
               .fromTo(
-                ".menu h2",
+                ".menu h2, .full-menu",
                 { opacity: 0 },
                 { opacity: 1, duration: 0.09 },
                 0.735,
@@ -186,16 +196,35 @@ export default function ScrollEffects() {
                   0.3,
                 );
             });
-            scene(".bean-journey", "top 98%", "bottom 71%", 0.2).from(
-              ".bean-journey svg",
-              {
+            scene(".bean-journey", "top 95%", "bottom 54%", 0.2)
+              .from(".bean-journey svg", {
                 scale: 0.55,
                 rotation: -16,
                 y: 13,
                 stagger: 0.32,
                 ease: "power2.out",
-              },
-            );
+              })
+              .from(
+                ".drum",
+                { svgOrigin: "42 38", rotation: -310, duration: 0.55 },
+                0.64,
+              )
+              .from(
+                ".crank",
+                { svgOrigin: "37 10", scaleX: -1, duration: 0.48 },
+                1.02,
+              )
+              .fromTo(
+                ".drip",
+                { y: -4 },
+                { y: 5, duration: 0.27, repeat: 1 },
+                1.48,
+              )
+              .from(
+                ".cup-steam",
+                { strokeDashoffset: 1, autoRound: false, duration: 0.57 },
+                1.94,
+              );
             scene(".envelope", "top 95%", "center 57%", 0.23).from(
               ".event-photo",
               { rotation: -13, yPercent: 68, scale: 0.9, ease: "power2.out" },
@@ -251,7 +280,7 @@ export default function ScrollEffects() {
           );
         }
         gsap.utils.toArray<HTMLElement>(".pick-frame").forEach((el, i) => {
-          scene(el, "top 99%", "center 77%")
+          scene(el, "top 102%", "top 84%", 0.17)
             .from(
               el.querySelectorAll("strong, .pick > span:last-child"),
               { y: 13, stagger: 0.1 },
@@ -262,14 +291,14 @@ export default function ScrollEffects() {
               {
                 yPercent: 15,
                 rotation: i % 2 ? -20 : 20,
-                scale: 0.6,
+                scale: 0.92,
                 ease: "power2.out",
               },
               0,
             )
             .from(
               el.querySelector(".coaster svg"),
-              { rotation: i % 2 ? 46 : -46, scale: 1.45, ease: "power2.out" },
+              { rotation: i % 2 ? 46 : -46, scale: 1.09, ease: "power2.out" },
               0,
             );
         });
@@ -320,6 +349,33 @@ export default function ScrollEffects() {
               { xPercent: 3 },
               0,
             );
+          // Align the lift with each print's centre along the same scroll track.
+          const prints = gsap.utils.toArray<HTMLElement>(".rail .print");
+          prints.forEach((print, i) => {
+            const beat = i / (prints.length - 1);
+            const half = 0.85 / (prints.length - 1);
+            const rest = { scale: 0.93, yPercent: 2, rotation: i % 2 ? 2 : -2 };
+            const lifted = { scale: 1, yPercent: -2, rotation: i % 2 ? -3 : 3 };
+            if (i > 0)
+              track.fromTo(
+                print,
+                rest,
+                { ...lifted, duration: half, ease: "sine.inOut" },
+                beat - half,
+              );
+            if (i < prints.length - 1)
+              track.fromTo(
+                print,
+                lifted,
+                {
+                  ...rest,
+                  immediateRender: i === 0,
+                  duration: half,
+                  ease: "sine.inOut",
+                },
+                beat,
+              );
+          });
           function focus(e: FocusEvent) {
             const target = e.target as HTMLElement;
             if (!target.matches(".print:focus-visible") || !distance()) return;

@@ -279,8 +279,7 @@ address {
   opacity: 0;
 }
 .sticker,
-.bean,
-.ink-dash {
+.bean {
   position: absolute;
   z-index: 6;
 }
@@ -304,11 +303,7 @@ address {
   top: 4%;
   rotate: -38deg;
 }
-.ink-dash {
-  width: 20%;
-  left: -14%;
-  top: -3%;
-}
+
 .wave {
   position: absolute;
   bottom: -1px;
@@ -1133,5 +1128,205 @@ dialog[open] {
   }
   .tools input {
     font-size: 16px;
+  }
+}
+
+.cup-caption {
+  position: absolute;
+  z-index: 7;
+  right: 108%;
+  top: -16%;
+  display: grid;
+  color: var(--cream);
+  rotate: -8deg;
+  font:
+    500 clamp(26px, 2.55vw, 42px)/1.1 var(--note),
+    cursive;
+  white-space: nowrap;
+}
+.cup-caption span {
+  grid-area: 1/1;
+  opacity: 0;
+}
+.cup-caption [data-note="berry"] {
+  opacity: 1;
+}
+.cup-caption svg {
+  position: absolute;
+  width: 1.8em;
+  top: 88%;
+  left: 77%;
+  rotate: 20deg;
+}
+.fan .bean-a {
+  left: -91%;
+  top: 7%;
+}
+.menu-intro {
+  position: relative;
+}
+.menu-intro:focus-within :is(h2, .full-menu) {
+  opacity: 1 !important;
+}
+@media (scripting: none) {
+  .menu-intro noscript {
+    display: block;
+    margin-top: 16px;
+  }
+}
+.menu-intro noscript a {
+  padding: 12px 4px;
+  text-decoration: underline;
+}
+@media (scripting: none) {
+  .full-menu {
+    display: none;
+  }
+}
+.order[data-flavor][open] {
+  animation: none;
+  background: var(--cream);
+}
+.lightbox figcaption {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  padding-top: 10px;
+  font-size: clamp(21px, 4.6vw, 30px);
+}
+.lightbox .previous svg {
+  rotate: 180deg;
+}
+.lightbox small {
+  display: block;
+  font: 600 13px/1.5 var(--sans);
+  font-variant-numeric: tabular-nums;
+}
+.lightbox img {
+  margin: auto;
+  max-height: calc(92dvh - 86px);
+}
+.row b {
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.row:focus-visible {
+  outline-offset: -2px;
+}
+@media (max-width: 1020px), (max-height: 650px) {
+  .poster .stage {
+    margin-top: clamp(57px, 7.7svh, 80px);
+  }
+  .cup-caption {
+    top: -43px;
+    right: 50%;
+    translate: 50% 0;
+    rotate: -5deg;
+    font-size: 25px;
+  }
+  .cup-caption svg {
+    left: 102%;
+    top: 48%;
+    width: 1.3em;
+    rotate: 108deg;
+  }
+  .fan .bean-a {
+    left: -35%;
+    top: 3%;
+  }
+  .fan .bean-b {
+    right: -36%;
+  }
+}
+@media (min-width: 1021px) and (min-height: 651px) {
+  .cup-caption svg {
+    width: 2.25em;
+    left: 93%;
+    top: 70%;
+    rotate: 14deg;
+  }
+  .cup-caption {
+    top: -6%;
+    right: 119%;
+  }
+  .fan .bean-a {
+    left: -102%;
+    top: 9%;
+  }
+}
+@media (max-width: 760px) {
+  .menu {
+    padding-top: clamp(24px, 5svh, 46px);
+  }
+  .menu h2 {
+    font-size: clamp(42px, 13.5vw, 68px);
+  }
+  .menu .picks {
+    margin-top: 32px;
+    row-gap: 26px;
+  }
+  .menu .full-menu {
+    margin-top: 16px;
+  }
+  .book-head button:not(.round) {
+    padding-inline: clamp(6px, 2.4vw, 14px);
+    font-size: clamp(13px, 3.65vw, 15px);
+  }
+  .book .list-panel {
+    padding: 0 14px 14px;
+    height: min(720px, calc(92dvh - 62px));
+    scroll-padding-top: 122px;
+  }
+  .book .tools {
+    position: sticky;
+    top: 0;
+    background: var(--cream);
+    padding-block: 12px 10px;
+    border-bottom: 1px solid #58000d33;
+  }
+  .book .tools label,
+  .book .category-trigger {
+    height: 46px;
+  }
+  .book .groups > div {
+    padding-top: 15px;
+  }
+  .book .groups h3 {
+    font-size: 31px;
+    padding-bottom: 6px;
+  }
+  .book .row {
+    min-height: 46px;
+    gap: 8px;
+  }
+  .book .row small {
+    font-size: 13px;
+    line-height: 1.35;
+  }
+}
+@media (max-height: 490px) {
+  .book .tools {
+    position: relative;
+  }
+  .book .list-panel {
+    scroll-padding-top: 6px;
+  }
+  .menu {
+    padding-top: 14px;
+  }
+  .menu .full-menu {
+    margin-top: 10px;
+  }
+  .book #categories {
+    max-height: 130px;
+  }
+}
+@media (max-width: 369px) {
+  .book .list-panel {
+    padding-inline: 10px;
+  }
+  .book .row {
+    font-size: 14px;
   }
 }

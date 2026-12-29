@@ -23,15 +23,19 @@ const steps = [
       <path d="M23 22V8h-9v18m26-7V7h22l-8 13M12 64h54M19 53v11m39-12v12" />
       <rect x="10" y="20" width="54" height="37" rx="8" fill="#efa38b" />
       <circle cx="42" cy="38" r="14" fill="var(--cream)" />
-      <path d="M33 39q13 9 18-4M16 29h5m-5 6h5m-5 6h5m35-5h14v-6" />
+      <path className="drum" d="M33 39q13 9 18-4" />
+      <path d="M16 29h5m-5 6h5m-5 6h5m35-5h14v-6" />
     </g>,
   ],
   [
     "Giling",
     <g key="mill">
       <path d="M16 25h43v39H16z" fill="#f2c183" />
-      <path d="M20 25Q35 4 55 25M37 16v-6h25m-38 31h27v17H24zM17 32h41M14 65h48" />
-      <ellipse cx="64" cy="10" rx="7" ry="5" fill="currentColor" />
+      <path d="M20 25Q35 4 55 25M24 41h27v17H24zM17 32h41M14 65h48" />
+      <g className="crank">
+        <path d="M37 16v-6h25" />
+        <ellipse cx="64" cy="10" rx="7" ry="5" fill="currentColor" />
+      </g>
       <circle cx="38" cy="48" r="2" />
     </g>,
   ],
@@ -40,13 +44,19 @@ const steps = [
     <g key="brew">
       <path d="M19 12h42L47 36H33ZM18 36h43M30 39 19 60q-2 7 20 7t20-7L48 39M58 18q19-8 7 6l-12 3M34 18l2 11m6-11v10m8-10-4 11" />
       <path d="M25 51q8-3 16 0t13 0l5 10q-16 10-40 1Z" fill="#cd795a" />
-      <path d="M40 42v3" />
+      <path className="drip" d="M40 42v3" />
     </g>,
   ],
   [
     "Awalan",
     <g key="cup">
-      <path d="M9 61q30 12 61 0M56 33c23-13 21 16 0 16M36 21C23 12 42 11 32 4m15 15q-5-4 0-10" />
+      <path d="M9 61q30 12 61 0M56 33c23-13 21 16 0 16" />
+      <path
+        className="cup-steam"
+        strokeDasharray="1"
+        pathLength="1"
+        d="M36 21C23 12 42 11 32 4m15 15q-5-4 0-10"
+      />
       <path d="M13 28q4 34 24 31t22-31Z" fill="#efa38b" />
       <ellipse cx="36" cy="28" rx="23" ry="5" fill="currentColor" />
       <path d="m31 49 5-10 5 10m-8-3h6" />

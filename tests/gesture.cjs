@@ -51,6 +51,10 @@
       assert.ok(await l(".order").isVisible());
       await p.keyboard.press("Escape");
       await click(".full-menu");
+      if (width <= 760) {
+        assert.ok(await l(".list-panel").isVisible());
+        await click('[data-tab="0"]');
+      }
       await l(".board img").evaluate((e) => e.decode());
       assert.equal(
         await l(".board img").getAttribute("src"),
