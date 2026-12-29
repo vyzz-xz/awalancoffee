@@ -74,4 +74,6 @@ pnpm start -H 127.0.0.1 -p 3000
 
 Biarkan server berjalan. Di terminal kedua, jalankan `pnpm test` untuk memeriksa HTML, aset, harga, dan jadwal. Untuk menguji alur menu dengan Chrome lokal, jalankan `node tests/final.cjs`.
 
-[Catatan pengujian](docs/QA.md) · [Desain dan sumber aset](docs/DESIGN.md) · [Lingkup produk](docs/PRD.md)
+Author
+Designed and developed by Muhamad Hafiz.
+© 2026 Awalancoffee. All Rights Reserved.
